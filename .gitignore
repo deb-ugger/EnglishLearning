@@ -1,0 +1,22 @@
+**/bin/
+**/obj/
+dist-portable/
+artifacts/
+.vs/
+*.user
+*.log
+*.exe
+
+# 本地项目约定与生成文件
+/AGENTS.md
+/outputs/
+*.apk
+*.aab
+*.idsig
+
+# 本地工具状态与签名文件
+__pycache__/
+*.py[cod]
+*.p12
+*.jks
+*.keystore
