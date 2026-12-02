@@ -1,0 +1,20 @@
+矿山工程英语词库 · 来源与许可
+
+内置词库收录六类共 6,000 条词汇、专业术语和常用短句。首批 300 条沿用原有 ID 和内容。新增词条从开源词典和专业术语索引按场景筛选，核心场景术语补充了针对该场景的释义和示例。
+
+ECDICT（MIT）
+https://github.com/skywind3000/ECDICT
+部分中译、词性、音标、词频和词形来自 ECDICT，已按学习场景筛选和精简。随附授权全文。
+
+CMU Pronouncing Dictionary（BSD 风格许可）
+https://github.com/cmusphinx/cmudict
+部分词条和多词短语的音标根据 CMU 词典转换为宽式美式 IPA。其余沿用原词典或英式编辑音标。随附授权全文。
+
+Tatoeba（CC BY 2.0 FR）
+https://tatoeba.org/en/terms_of_use
+https://creativecommons.org/licenses/by/2.0/fr/
+部分例句来自英文和中文直连的平行语料。词条的「用法备注」列出英文、中文作者与对应句子编号。原句可在 https://tatoeba.org/en/sentences/show/ 后加编号查看。中文统一转简体。
+
+Dictionary of Mining, Mineral, and Related Terms（美国矿务局术语索引）
+https://hero.epa.gov/reference/4152060/
+使用矿业术语索引帮助筛选英语词头。结合总图、道路、土石方、尾矿、排水和生产场景整理新词。图纸或合同时，译法应结合项目文件的术语定义。

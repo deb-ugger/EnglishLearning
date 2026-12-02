@@ -1,0 +1,8 @@
+/.build/
+/local.properties
+/release/
+__pycache__/
+*.py[cod]
+*.p12
+*.jks
+*.keystore

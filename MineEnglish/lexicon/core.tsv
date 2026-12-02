@@ -1,0 +1,318 @@
+# Prefix | category | topic | expected rows
+# Stable ID	English	IPA	part of speech	Chinese	example in English	example in Chinese	collocations separated by ｜	optional usage note
+@SITE|矿山冶金与总图|总图与工业场地|18
+SITE_0001	general arrangement	/ˌdʒenərəl əˈreɪndʒmənt/	n. phr.	总体布置	The general arrangement shows how the plant and the stockpiles are connected.	总图显示了厂区与各堆场的衔接关系。	general arrangement drawing｜plant general arrangement	图纸上常缩写为 GA。
+SITE_0002	site layout	/saɪt ˈleɪaʊt/	n. phr.	场地布置	The site layout leaves room for a second workshop.	场地布置为第二座维修车间预留了空间。	preliminary site layout｜revise the site layout
+SITE_0003	plant site	/plɑːnt saɪt/	n. phr.	工业厂址；厂区场地	The plant site lies above the floodplain.	工业厂址位于河漫滩以上。	select a plant site｜plant site boundary
+SITE_0004	property boundary	/ˈprɒpəti ˈbaʊndəri/	n. phr.	用地权属边界	The surveyor marked the property boundary on the base map.	测量员在底图上标出了用地权属边界。	confirm the property boundary｜along the property boundary
+SITE_0005	setback	/ˈsetbæk/	n.	退让距离；退界	The layout shows the required setback from the creek.	布置图标出了距溪流所需的退让距离。	minimum setback｜setback line
+SITE_0006	buffer zone	/ˈbʌfə zəʊn/	n. phr.	缓冲区	Keep the buffer zone clear of permanent buildings.	缓冲区内不布置永久性建筑。	vegetated buffer zone｜establish a buffer zone
+SITE_0007	utility corridor	/juːˈtɪləti ˈkɒrɪdɔː/	n. phr.	公用工程管线走廊	The water main and power cables share a utility corridor.	供水干管和电缆共用一条管线走廊。	dedicated utility corridor｜utility corridor crossing
+SITE_0008	pipe rack	/paɪp ræk/	n. phr.	管架	The pipe rack carries process water across the service road.	工艺用水管通过管架跨越厂区服务道路。	overhead pipe rack｜pipe rack clearance
+SITE_0009	laydown area	/ˈleɪdaʊn ˈeəriə/	n. phr.	临时材料堆放区	Store the steelwork in the laydown area until erection starts.	钢结构安装前先存放在临时材料堆放区。	temporary laydown area｜designated laydown area
+SITE_0010	maintenance workshop	/ˈmeɪntənəns ˈwɜːkʃɒp/	n. phr.	维修车间	The maintenance workshop has a separate entrance for haul trucks.	维修车间设有独立的矿卡入口。	truck maintenance workshop｜workshop access
+SITE_0011	fuel farm	/ˈfjuːəl fɑːm/	n. phr.	燃油储罐区	The fuel farm is served by a dedicated delivery road.	燃油储罐区由专用配送道路连接。	diesel fuel farm｜fuel farm layout
+SITE_0012	weighbridge	/ˈweɪbrɪdʒ/	n.	汽车衡；地磅	Loaded trucks stop at the weighbridge before leaving the site.	载重车辆出场前在汽车衡称重。	weighbridge approach｜calibrate the weighbridge
+SITE_0013	control room	/kənˈtrəʊl ruːm/	n. phr.	控制室	Operators monitor the conveyor from the control room.	运行人员在控制室监视输送机。	central control room｜control room operator
+SITE_0014	site entrance	/saɪt ˈentrəns/	n. phr.	厂区入口	Visitors report to security at the main site entrance.	访客在厂区主入口向安保人员登记。	main site entrance｜site entrance gate
+SITE_0015	turning area	/ˈtɜːnɪŋ ˈeəriə/	n. phr.	车辆回转区	The turning area is shared by delivery vehicles and service trucks.	送货车辆和服务车辆共用这一回转区。	truck turning area｜clear turning area
+SITE_0016	process flow diagram	/ˈprəʊses fləʊ ˈdaɪəɡræm/	n. phr.	工艺流程图	The process flow diagram shows where the concentrate stream splits.	工艺流程图显示了精矿物流的分流位置。	review the process flow diagram｜simplified process flow diagram	常缩写为 PFD。
+SITE_0017	battery limits	/ˈbætəri ˈlɪmɪts/	n. phr.	装置界区；设计范围分界	Mark the battery limits on the drawing so both teams can check the tie-ins.	在图纸上标出装置界区，方便双方核查接驳点。	inside battery limits｜confirm the battery limits	工程语境下可指装置边界或合同范围界面。
+SITE_0018	future expansion	/ˈfjuːtʃə ɪkˈspænʃən/	n. phr.	远期扩建	The proposed layout reserves land for future expansion.	拟定布置为远期扩建预留了用地。	allow for future expansion｜future expansion area
+@ROAD|矿山冶金与总图|矿山道路与运输|18
+ROAD_0001	haul road	/hɔːl rəʊd/	n. phr.	矿山运输道路	The haul road connects the open pit to the primary crusher.	矿山运输道路连接露天采场与粗碎车间。	haul road design｜haul road maintenance	access road 通常指进场或通达道路。
+ROAD_0002	access road	/ˈækses rəʊd/	n. phr.	进场道路；通达道路	The access road branches off the public highway.	进场道路从公共公路分出。	mine access road｜temporary access road
+ROAD_0003	switchback	/ˈswɪtʃbæk/	n.	回头弯	The truck slows before entering the switchback.	矿卡驶入回头弯前减速。	tight switchback｜switchback alignment
+ROAD_0004	longitudinal grade	/ˌlɒŋɡɪˈtjuːdɪnəl ɡreɪd/	n. phr.	纵坡	The longitudinal grade increases near the pit entrance.	靠近采场入口时，道路纵坡增大。	maximum longitudinal grade｜check the longitudinal grade
+ROAD_0005	crossfall	/ˈkrɒsfɔːl/	n.	横坡	The crossfall directs runoff towards the roadside ditch.	横坡将径流导向路侧边沟。	normal crossfall｜crossfall transition	美式资料也常用 cross slope。
+ROAD_0006	road crown	/rəʊd kraʊn/	n. phr.	路拱	A well-maintained road crown helps shed water to both sides.	维护良好的路拱有助于将水排向道路两侧。	regrade the road crown｜crowned road surface
+ROAD_0007	superelevation	/ˌsuːpərˌelɪˈveɪʃən/	n.	超高	The drawings show where superelevation begins along the curve.	图纸标明了弯道沿线超高的起点。	superelevation runoff｜superelevation rate
+ROAD_0008	stopping sight distance	/ˈstɒpɪŋ saɪt ˈdɪstəns/	n. phr.	停车视距	The crest limits stopping sight distance for approaching trucks.	凸形坡顶限制了驶近矿卡的停车视距。	available stopping sight distance｜minimum stopping sight distance
+ROAD_0009	design speed	/dɪˈzaɪn spiːd/	n. phr.	设计速度	The geometric checks use the adopted design speed.	几何线形校核采用选定的设计速度。	adopted design speed｜design speed criteria	设计速度与现场限速是不同概念。
+ROAD_0010	curve radius	/kɜːv ˈreɪdiəs/	n. phr.	曲线半径	A larger curve radius gives the truck a smoother path.	增大曲线半径可使矿卡行驶轨迹更平顺。	horizontal curve radius｜minimum curve radius
+ROAD_0011	swept path analysis	/swept pɑːθ əˈnæləsɪs/	n. phr.	车辆转弯轨迹分析	The swept path analysis shows the trailer clears the gate.	车辆转弯轨迹分析表明挂车可通过大门。	vehicle swept path｜run a swept path analysis
+ROAD_0012	passing bay	/ˈpɑːsɪŋ beɪ/	n. phr.	会车道；错车道	Two trucks can pass at the widened passing bay.	两辆矿卡可在加宽的错车道会车。	provide a passing bay｜passing bay spacing
+ROAD_0013	road shoulder	/rəʊd ˈʃəʊldə/	n. phr.	路肩	The crew repaired the eroded road shoulder after the storm.	暴雨过后，施工队修复了冲蚀的路肩。	graded road shoulder｜shoulder width
+ROAD_0014	running surface	/ˈrʌnɪŋ ˈsɜːfɪs/	n. phr.	行车表面	Loose rocks were removed from the running surface.	道路行车表面的散落石块已清除。	maintain the running surface｜unsealed running surface
+ROAD_0015	wearing course	/ˈweərɪŋ kɔːs/	n. phr.	磨耗层	The grader reshaped the gravel wearing course.	平地机重新整修了级配碎石磨耗层。	gravel wearing course｜wearing course thickness
+ROAD_0016	rolling resistance	/ˈrəʊlɪŋ rɪˈzɪstəns/	n. phr.	滚动阻力	Soft road surfaces increase rolling resistance and fuel use.	软质路面会增大滚动阻力与油耗。	rolling resistance coefficient｜reduce rolling resistance
+ROAD_0017	runaway truck ramp	/ˈrʌnəweɪ trʌk ræmp/	n. phr.	失控车辆避险车道	The signs identify the runaway truck ramp on the downhill section.	标志标明了下坡路段的失控车辆避险车道。	emergency escape ramp｜runaway ramp access
+ROAD_0018	haul cycle	/hɔːl ˈsaɪkəl/	n. phr.	运输循环	The haul cycle includes loading, travel, dumping and return.	运输循环包括装载、行驶、卸载和返回。	haul cycle time｜measure the haul cycle
+@GRADE|矿山冶金与总图|竖向设计与土石方|18
+GRADE_0001	site grading	/saɪt ˈɡreɪdɪŋ/	n. phr.	场地竖向设计；场地整平	The site grading plan directs surface water away from the workshop.	场地竖向设计图将地表水导离维修车间。	site grading plan｜site grading design	图纸规划语境偏“竖向设计”，施工活动可译“场地整平”。
+GRADE_0002	existing ground	/ɪɡˈzɪstɪŋ ɡraʊnd/	n. phr.	现状地面	The dashed line represents existing ground.	虚线表示现状地面。	existing ground level｜existing ground profile
+GRADE_0003	finished grade	/ˈfɪnɪʃt ɡreɪd/	n. phr.	设计完成面标高	The drain invert lies below the finished grade.	排水沟沟底低于场地完成面标高。	finished grade elevation｜set the finished grade
+GRADE_0004	formation level	/fɔːˈmeɪʃən ˈlevəl/	n. phr.	路床顶标高；基底标高	The surveyor checked the formation level before the next layer was placed.	铺设下一层前，测量员复核了路床顶标高。	reach formation level｜check the formation level
+GRADE_0005	spot elevation	/spɒt ˌelɪˈveɪʃən/	n. phr.	点标高	Add a spot elevation at each corner of the pad.	在平台各角点标注点标高。	proposed spot elevation｜label the spot elevation
+GRADE_0006	finished floor level	/ˈfɪnɪʃt flɔː ˈlevəl/	n. phr.	室内完成地坪标高	The finished floor level aligns with the loading bay.	室内完成地坪标高与装卸区齐平。	finished floor level datum｜verify the finished floor level	图纸中常缩写为 FFL。
+GRADE_0007	cut-and-fill balance	/ˌkʌt ən ˈfɪl ˈbæləns/	n. phr.	挖填方平衡	Lowering the platform changes the cut-and-fill balance.	降低平台标高会改变挖填方平衡。	optimise the cut-and-fill balance｜earthwork balance
+GRADE_0008	borrow pit	/ˈbɒrəʊ pɪt/	n. phr.	取土坑；借料场	The borrow pit supplies material for the embankment.	取土场为路堤提供填料。	approved borrow pit｜borrow pit material
+GRADE_0009	topsoil stripping	/ˈtɒpsɔɪl ˈstrɪpɪŋ/	n. phr.	表土剥离	Topsoil stripping starts before bulk earthworks.	表土剥离先于大规模土石方施工。	topsoil stripping depth｜topsoil stripping limits
+GRADE_0010	bulk earthworks	/bʌlk ˈɜːθwɜːks/	n. phr.	大规模土石方工程	Bulk earthworks must finish before foundation work begins.	大规模土石方工程须在基础施工前完成。	bulk earthworks quantities｜bulk earthworks contractor
+GRADE_0011	embankment	/ɪmˈbæŋkmənt/	n.	路堤；填方体	The embankment supports the road at the valley crossing.	路堤支承跨越谷地的道路。	road embankment｜embankment slope
+GRADE_0012	subgrade	/ˈsʌbɡreɪd/	n.	路床；路基承载面	Inspect the subgrade before placing the pavement layers.	铺设路面结构层前应检查路床。	subgrade preparation｜subgrade strength
+GRADE_0013	compaction	/kəmˈpækʃən/	n.	压实	The field test checks compaction in the upper fill layer.	现场试验检验上部填层的压实情况。	compaction test｜degree of compaction
+GRADE_0014	moisture content	/ˈmɔɪstʃə ˈkɒntent/	n. phr.	含水率	The technician checked the moisture content of the fill.	技术员检验了填料的含水率。	optimum moisture content｜measure moisture content
+GRADE_0015	unsuitable material	/ʌnˈsuːtəbəl məˈtɪəriəl/	n. phr.	不适用材料；不良填料	The contractor removed unsuitable material from the trench.	承包商清除了沟槽内不适用的材料。	remove unsuitable material｜unsuitable material disposal
+GRADE_0016	cut slope	/kʌt sləʊp/	n. phr.	挖方边坡	The cut slope exposes a thin layer of weathered rock.	挖方边坡揭露了一层薄的风化岩。	cut slope profile｜stabilise a cut slope
+GRADE_0017	fill slope	/fɪl sləʊp/	n. phr.	填方边坡	The fill slope was covered with erosion-control matting.	填方边坡铺设了防冲蚀垫。	fill slope crest｜protect the fill slope
+GRADE_0018	quantity takeoff	/ˈkwɒntəti ˈteɪkɒf/	n. phr.	工程量计算；工程数量提取	The quantity takeoff uses the revised terrain model.	工程量采用修订后的地形模型计算。	earthwork quantity takeoff｜check the quantity takeoff
+@DUMP|矿山冶金与总图|排土场与废石|18
+DUMP_0001	waste rock dump	/weɪst rɒk dʌmp/	n. phr.	排土场；废石堆场	The waste rock dump will be developed in stages.	排土场将分期建设。	external waste rock dump｜waste rock dump capacity
+DUMP_0002	waste rock	/weɪst rɒk/	n. phr.	废石	The haul trucks carry waste rock to the dump.	矿卡把废石运到排土场。	waste rock haulage｜waste rock characterisation
+DUMP_0003	overburden	/ˈəʊvəbɜːdən/	n.	覆盖层；剥离覆盖物	Crews removed the overburden before exposing the ore.	施工人员先剥离覆盖层，再揭露矿体。	overburden removal｜overburden thickness
+DUMP_0004	dump crest	/dʌmp krest/	n. phr.	排土场坡顶；排土平台边缘	The supervisor inspected the dump crest after heavy rain.	强降雨后，主管检查了排土场坡顶。	dump crest inspection｜near the dump crest
+DUMP_0005	dump face	/dʌmp feɪs/	n. phr.	排土工作面；排土场外坡面	The active dump face is shown on the weekly plan.	周计划图上标出了当前排土工作面。	active dump face｜dump face angle
+DUMP_0006	end dumping	/end ˈdʌmpɪŋ/	n. phr.	端部排土；边缘卸料	The operating plan identifies the areas used for end dumping.	运行计划标明了采用端部排土的区域。	end dumping area｜end dumping operations
+DUMP_0007	dump lift	/dʌmp lɪft/	n. phr.	排土层；排土台阶	The next dump lift will extend to the east.	下一层排土台阶将向东延伸。	dump lift height｜construct a dump lift
+DUMP_0008	overall slope angle	/ˈəʊvərɔːl sləʊp ˈæŋɡəl/	n. phr.	总体边坡角	The overall slope angle includes the effect of the berms.	总体边坡角计入了平台的影响。	final overall slope angle｜check the overall slope angle
+DUMP_0009	angle of repose	/ˈæŋɡəl əv rɪˈpəʊz/	n. phr.	自然安息角	The angle of repose varies with particle shape and moisture.	自然安息角因颗粒形状和含水情况而异。	natural angle of repose｜measure the angle of repose
+DUMP_0010	toe of slope	/təʊ əv sləʊp/	n. phr.	坡脚	The survey picked up the toe of slope along the southern edge.	测量采集了南缘沿线的坡脚位置。	drain at the toe of slope｜toe of slope line
+DUMP_0011	catch berm	/kætʃ bɜːm/	n. phr.	拦石平台；接石平台	The catch berm intercepted loose material from the face.	拦石平台拦住了从坡面落下的松散物料。	catch berm width｜clear the catch berm
+DUMP_0012	angle of shearing resistance	/ˈæŋɡəl əv ˈʃɪərɪŋ rɪˈzɪstəns/	n. phr.	抗剪摩擦角	The report states the angle of shearing resistance used in the model.	报告列出了模型采用的抗剪摩擦角。	effective angle of shearing resistance｜peak angle of shearing resistance
+DUMP_0013	toe drain	/təʊ dreɪn/	n. phr.	坡脚排水设施	The toe drain collects water at the base of the dump.	坡脚排水设施汇集排土场底部的水。	toe drain outlet｜inspect the toe drain
+DUMP_0014	settlement monument	/ˈsetəlmənt ˈmɒnjəmənt/	n. phr.	沉降观测标	Surveyors checked each settlement monument after the first lift.	首层排土完成后，测量员复测了各沉降观测标。	install a settlement monument｜settlement monument reading
+DUMP_0015	progressive rehabilitation	/prəˈɡresɪv ˌriːəˌbɪlɪˈteɪʃən/	n. phr.	渐进式复垦；边生产边复垦	Progressive rehabilitation begins on completed sections of the dump.	已完成排土的分区开始实施渐进式复垦。	progressive rehabilitation plan｜progressive rehabilitation schedule
+DUMP_0016	topsoil stockpile	/ˈtɒpsɔɪl ˈstɒkpaɪl/	n. phr.	表土堆场	The topsoil stockpile supplies material for rehabilitation.	表土堆场为复垦提供覆土材料。	protect the topsoil stockpile｜topsoil stockpile location
+DUMP_0017	dump capacity	/dʌmp kəˈpæsəti/	n. phr.	排土场容量	The survey team updated the remaining dump capacity.	测量团队更新了排土场的剩余容量。	remaining dump capacity｜estimate dump capacity
+DUMP_0018	acid rock drainage	/ˈæsɪd rɒk ˈdreɪnɪdʒ/	n. phr.	酸性岩石排水	The sampling programme screens waste rock for acid rock drainage potential.	采样方案用于筛查废石产生酸性岩石排水的潜势。	acid rock drainage potential｜acid rock drainage assessment	常缩写为 ARD。
+@WASTE|矿山冶金与总图|堆浸场与尾矿设施|18
+WASTE_0001	heap leach pad	/hiːp liːtʃ pæd/	n. phr.	堆浸场；堆浸垫场	The heap leach pad is shown north of the process plant.	堆浸场在图纸上位于工艺厂区北侧。	 lined heap leach pad｜heap leach pad expansion
+WASTE_0002	geomembrane	/ˌdʒiːəʊˈmembreɪn/	n.	土工膜	The inspector recorded the geomembrane seam locations.	检查人员记录了土工膜焊缝的位置。	HDPE geomembrane｜geomembrane seams
+WASTE_0003	compacted clay liner	/kəmˈpæktɪd kleɪ ˈlaɪnə/	n. phr.	压实黏土防渗层	The compacted clay liner forms part of the containment system.	压实黏土防渗层是防渗围护系统的一部分。	compacted clay liner thickness｜inspect the clay liner
+WASTE_0004	pregnant leach solution	/ˈpreɡnənt liːtʃ səˈluːʃən/	n. phr.	富液；浸出贵液	Pregnant leach solution flows to the recovery plant.	浸出贵液流向回收车间。	pregnant leach solution pond｜collect pregnant leach solution	常缩写为 PLS。
+WASTE_0005	barren solution	/ˈbærən səˈluːʃən/	n. phr.	贫液	The plant returns barren solution to the leach circuit.	回收车间将贫液返回堆浸回路。	barren solution pond｜recycle barren solution
+WASTE_0006	solution collection pipe	/səˈluːʃən kəˈlekʃən paɪp/	n. phr.	溶液收集管	The solution collection pipe drains towards the pond.	溶液收集管坡向集液池。	perforated collection pipe｜solution collection network
+WASTE_0007	tailings	/ˈteɪlɪŋz/	n. pl.	尾矿	The mill pumps tailings to the storage facility.	选矿厂将尾矿泵送到贮存设施。	tailings slurry｜tailings deposition
+WASTE_0008	tailings storage facility	/ˈteɪlɪŋz ˈstɔːrɪdʒ fəˈsɪləti/	n. phr.	尾矿贮存设施；尾矿库	The inspection covered the entire tailings storage facility.	检查覆盖了整个尾矿库。	tailings storage facility design｜operate a tailings storage facility	常缩写为 TSF，范围可大于 tailings dam。
+WASTE_0009	starter dam	/ˈstɑːtə dæm/	n. phr.	初期坝	The starter dam provides containment for the first stage.	初期坝为一期运行提供围护。	starter dam crest｜starter dam construction
+WASTE_0010	tailings beach	/ˈteɪlɪŋz biːtʃ/	n. phr.	尾矿沉积滩	The drone survey mapped the tailings beach after deposition.	排放后，无人机测绘了尾矿沉积滩。	tailings beach slope｜dry tailings beach
+WASTE_0011	decant pond	/dɪˈkænt pɒnd/	n. phr.	澄清水池；尾矿库澄清水区	The decant pond moved farther from the embankment.	澄清水区移到了离坝体更远的位置。	decant pond location｜monitor the decant pond
+WASTE_0012	reclaim water	/rɪˈkleɪm ˈwɔːtə/	n. phr.	回水；回用水	Reclaim water is pumped back to the processing plant.	回水被泵送回选矿厂。	reclaim water pipeline｜reclaim water pump
+WASTE_0013	freeboard	/ˈfriːbɔːd/	n.	超高；安全余高	The operator checked the available freeboard after the rainfall.	降雨后，运行人员核查了可用安全余高。	minimum freeboard｜available freeboard	指相应设计或运行水位以上到控制高程的垂直余量。
+WASTE_0014	underdrain	/ˈʌndədreɪn/	n.	地下排水设施；底部排水系统	The underdrain collects seepage beneath the storage area.	底部排水系统收集贮存区下方的渗水。	underdrain outlet｜underdrain system
+WASTE_0015	seepage collection pond	/ˈsiːpɪdʒ kəˈlekʃən pɒnd/	n. phr.	渗水收集池	The pipes lead to a seepage collection pond below the dam.	管道通向坝下的渗水收集池。	seepage collection pond level｜inspect the seepage collection pond
+WASTE_0016	spigot	/ˈspɪɡət/	n.	尾矿排放支管口	The operator switched to the next spigot on the delivery line.	运行人员切换到输送管线上的下一个排放支管口。	discharge spigot｜spigot spacing
+WASTE_0017	dam raise	/dæm reɪz/	n. phr.	坝体加高；加高工程	The next dam raise is included in the capital plan.	下一期坝体加高工程已列入资本开支计划。	staged dam raise｜downstream dam raise
+WASTE_0018	embankment crest	/ɪmˈbæŋkmənt krest/	n. phr.	坝顶；填筑体顶部	The survey team walked the embankment crest before taking readings.	测量团队在读数前沿坝顶巡视。	embankment crest elevation｜embankment crest width
+@WATER|矿山冶金与总图|防排洪与水文|18
+WATER_0001	catchment area	/ˈkætʃmənt ˈeəriə/	n. phr.	汇水面积；汇水区	The catchment area upstream of the road is small.	道路上游的汇水面积较小。	delineate the catchment area｜upstream catchment area	带面积单位时译“汇水面积”，描述空间范围时可译“汇水区”。
+WATER_0002	design storm	/dɪˈzaɪn stɔːm/	n. phr.	设计暴雨	The detention model uses the design storm stated in the report.	调蓄模型采用报告规定的设计暴雨。	select a design storm｜design storm duration
+WATER_0003	return period	/rɪˈtɜːn ˈpɪəriəd/	n. phr.	重现期	The drawing notes specify the return period used for the check.	图纸说明列出了校核采用的重现期。	flood return period｜adopted return period
+WATER_0004	peak discharge	/piːk dɪsˈtʃɑːdʒ/	n. phr.	洪峰流量；最大流量	The peak discharge occurs before the pond reaches its maximum level.	洪峰流量出现在调蓄池达到最高水位之前。	estimate peak discharge｜design peak discharge
+WATER_0005	runoff coefficient	/ˈrʌnɒf ˌkəʊɪˈfɪʃənt/	n. phr.	径流系数	The runoff coefficient for the paved area is higher.	铺装区采用的径流系数较高。	select a runoff coefficient｜weighted runoff coefficient
+WATER_0006	time of concentration	/taɪm əv ˌkɒnsənˈtreɪʃən/	n. phr.	汇流时间	The revised flow path changed the time of concentration.	修订后的汇流路径改变了汇流时间。	calculate the time of concentration｜catchment time of concentration
+WATER_0007	hydrograph	/ˈhaɪdrəɡrɑːf/	n.	水文过程线；流量过程线	The hydrograph has a second peak after the next rain burst.	下一阵强降雨后，流量过程线出现第二个峰值。	inflow hydrograph｜plot the hydrograph
+WATER_0008	diversion ditch	/daɪˈvɜːʃən dɪtʃ/	n. phr.	截水沟；导流沟	The diversion ditch carries clean runoff around the waste rock dump.	截水沟将清洁径流绕排土场导走。	upstream diversion ditch｜line a diversion ditch
+WATER_0009	roadside ditch	/ˈrəʊdsaɪd dɪtʃ/	n. phr.	路侧边沟	Sediment accumulated in the roadside ditch near the junction.	交叉口附近的路侧边沟积聚了泥沙。	clean the roadside ditch｜lined roadside ditch
+WATER_0010	culvert	/ˈkʌlvət/	n.	涵洞；涵管	The culvert passes beneath the haul road.	涵洞从矿山运输道路下方穿过。	box culvert｜culvert inlet
+WATER_0011	invert level	/ˈɪnvɜːt ˈlevəl/	n. phr.	管内底标高；沟底标高	The inlet invert level is higher than the outlet invert level.	进口管内底标高高于出口管内底标高。	culvert invert level｜check the invert level
+WATER_0012	headwater depth	/ˈhedwɔːtə depθ/	n. phr.	涵洞进口上游水深	The culvert report lists the headwater depth at peak flow.	涵洞计算报告列出了洪峰流量下的进口上游水深。	allowable headwater depth｜calculate headwater depth
+WATER_0013	riprap	/ˈrɪpræp/	n.	护砌块石；抛石护面	Riprap protects the culvert outlet from erosion.	抛石护面保护涵洞出口免受冲刷。	riprap apron｜place riprap
+WATER_0014	detention basin	/dɪˈtenʃən ˈbeɪsən/	n. phr.	雨洪调蓄池	The detention basin reduces the downstream peak flow.	雨洪调蓄池削减下游洪峰流量。	dry detention basin｜detention basin outlet
+WATER_0015	sediment pond	/ˈsedɪmənt pɒnd/	n. phr.	沉砂池；沉淀池	Runoff from the disturbed area enters the sediment pond.	受扰动区域的径流进入沉淀池。	clean out the sediment pond｜temporary sediment pond
+WATER_0016	spillway	/ˈspɪlweɪ/	n.	溢洪道	The spillway returns excess water to the natural channel.	溢洪道将超量水流排回天然河道。	emergency spillway｜spillway crest
+WATER_0017	floodplain	/ˈflʌdpleɪn/	n.	洪泛区；河漫滩	The floodplain is shaded on the constraints map.	限制条件图上以阴影表示洪泛区。	floodplain mapping｜within the floodplain
+WATER_0018	drainage outlet	/ˈdreɪnɪdʒ ˈaʊtlet/	n. phr.	排水出口	The owner inspected the drainage outlet after the storm.	暴雨过后，业主检查了排水出口。	stabilise the drainage outlet｜drainage outlet location
+@PROCESS|矿山冶金与总图|采矿、选矿与冶炼|18
+PROCESS_0001	open pit	/ˈəʊpən pɪt/	n. phr.	露天采场	The open pit will be deepened in the next mining phase.	下一期开采将加深露天采场。	open pit mine｜open pit design
+PROCESS_0002	working bench	/ˈwɜːkɪŋ bentʃ/	n. phr.	工作台阶	The excavator is operating on the lower working bench.	挖掘机正在下部工作台阶作业。	working bench width｜active working bench
+PROCESS_0003	stripping ratio	/ˈstrɪpɪŋ ˈreɪʃiəʊ/	n. phr.	剥采比	The stripping ratio is expected to fall in the next phase.	预计下一阶段剥采比下降。	average stripping ratio｜calculate the stripping ratio	计算时须明确按质量还是体积计量。
+PROCESS_0004	run-of-mine stockpile	/ˌrʌn əv ˈmaɪn ˈstɒkpaɪl/	n. phr.	原矿堆场；原矿堆	The run-of-mine stockpile buffers changes in mine production.	原矿堆场缓冲了矿山产量的波动。	run-of-mine ore｜ROM stockpile capacity	常写作 ROM stockpile。
+PROCESS_0005	ore grade	/ɔː ɡreɪd/	n. phr.	矿石品位	The ore grade varies across the mining block.	该采矿区块内的矿石品位并不均一。	average ore grade｜ore grade control
+PROCESS_0006	primary crusher	/ˈpraɪməri ˈkrʌʃə/	n. phr.	初级破碎机；粗碎机	The primary crusher receives ore from the truck dump pocket.	粗碎机接收自矿卡卸矿槽来的矿石。	primary crusher feed｜primary crusher station
+PROCESS_0007	conveyor transfer point	/kənˈveɪə ˈtrænsfɜː pɔɪnt/	n. phr.	带式输送机转载点	Dust extraction is provided at the conveyor transfer point.	带式输送机转载点设有除尘设施。	enclosed transfer point｜conveyor transfer chute
+PROCESS_0008	screening	/ˈskriːnɪŋ/	n.	筛分	Screening separates the crushed material by particle size.	筛分按粒径将破碎物料分开。	wet screening｜screening circuit
+PROCESS_0009	grinding circuit	/ˈɡraɪndɪŋ ˈsɜːkɪt/	n. phr.	磨矿回路	The grinding circuit operates with a classifier.	磨矿回路配有分级设备。	closed grinding circuit｜grinding circuit feed
+PROCESS_0010	ball mill	/bɔːl mɪl/	n. phr.	球磨机	The ball mill reduces the size of the crushed ore.	球磨机将破碎后的矿石进一步磨细。	ball mill discharge｜ball mill liner
+PROCESS_0011	flotation	/fləʊˈteɪʃən/	n.	浮选	Flotation separates valuable minerals from the gangue.	浮选将有价矿物与脉石分离。	froth flotation｜flotation cell
+PROCESS_0012	concentrate	/ˈkɒnsəntreɪt/	n.	精矿	The concentrate is filtered before shipment.	精矿在外运前进行过滤。	copper concentrate｜concentrate grade
+PROCESS_0013	thickener	/ˈθɪkənə/	n.	浓密机	The thickener recovers water from the slurry.	浓密机从矿浆中回收水分。	tailings thickener｜thickener underflow
+PROCESS_0014	metallurgical recovery	/ˌmetəˈlɜːdʒɪkəl rɪˈkʌvəri/	n. phr.	金属回收率；冶金回收率	The test report compares metallurgical recovery across ore types.	试验报告比较了不同矿石类型的金属回收率。	improve metallurgical recovery｜overall metallurgical recovery
+PROCESS_0015	smelting	/ˈsmeltɪŋ/	n.	熔炼	Smelting produces a metal-bearing phase and slag.	熔炼产生含金属相和炉渣。	copper smelting｜smelting furnace
+PROCESS_0016	slag	/slæɡ/	n.	炉渣；熔渣	The slag is cooled before further handling.	炉渣冷却后再作后续处理。	molten slag｜slag handling
+PROCESS_0017	electrowinning	/ɪˈlektrəʊˌwɪnɪŋ/	n.	电积；电解提取	Electrowinning deposits copper from solution onto cathodes.	电积使溶液中的铜沉积到阴极上。	copper electrowinning｜electrowinning cells
+PROCESS_0018	design capacity	/dɪˈzaɪn kəˈpæsəti/	n. phr.	设计能力；设计容量	The plant reached its design capacity during the trial run.	工厂在试运行期间达到设计生产能力。	nominal design capacity｜meet design capacity	按对象区分生产能力、储存容量或处理能力。
+@GEO|矿山冶金与总图|工程地质与边坡|18
+GEO_0001	bedrock	/ˈbedrɒk/	n.	基岩	The borehole reached bedrock beneath four metres of fill.	钻孔穿过四米填土后到达基岩。	shallow bedrock｜bedrock surface
+GEO_0002	weathered rock	/ˈweðəd rɒk/	n. phr.	风化岩	The face consists mainly of highly weathered rock.	该坡面主要由强风化岩组成。	highly weathered rock｜weathered rock layer
+GEO_0003	borehole	/ˈbɔːhəʊl/	n.	钻孔	The borehole is located near the proposed plant platform.	该钻孔位于拟建厂区平台附近。	borehole location｜borehole log
+GEO_0004	rock core	/rɒk kɔː/	n. phr.	岩芯	The geologist photographed the rock core before logging it.	地质人员在编录前拍摄了岩芯照片。	rock core recovery｜rock core sample
+GEO_0005	discontinuity	/ˌdɪskɒntɪˈnjuːəti/	n.	结构面；不连续面	A persistent discontinuity dips towards the excavation.	一条延伸较长的结构面倾向开挖面。	map discontinuities｜discontinuity spacing
+GEO_0006	groundwater table	/ˈɡraʊndwɔːtə ˈteɪbəl/	n. phr.	地下水位；潜水面	The groundwater table rose after prolonged rainfall.	持续降雨后潜水位上升。	seasonal groundwater table｜groundwater table elevation
+GEO_0007	pore-water pressure	/pɔː ˈwɔːtə ˈpreʃə/	n. phr.	孔隙水压力	Pore-water pressure increased in the lower part of the slope.	边坡下部的孔隙水压力升高。	excess pore-water pressure｜monitor pore-water pressure
+GEO_0008	piezometer	/ˌpaɪəˈzɒmɪtə/	n.	测压管；孔隙水压力计	The piezometer readings were plotted with the rainfall data.	将测压装置的读数与降雨数据一起绘图。	vibrating-wire piezometer｜piezometer reading
+GEO_0009	shear strength	/ʃɪə streŋθ/	n. phr.	抗剪强度	Laboratory testing provided estimates of the shear strength.	实验室试验给出了抗剪强度的估计值。	drained shear strength｜shear strength parameters
+GEO_0010	cohesion	/kəʊˈhiːʒən/	n.	黏聚力	The model inputs list cohesion and friction angle separately.	模型输入分别列出了黏聚力和摩擦角。	effective cohesion｜apparent cohesion
+GEO_0011	factor of safety	/ˈfæktər əv ˈseɪfti/	n. phr.	安全系数	The report gives the factor of safety for each case.	报告给出了各工况的安全系数。	slope factor of safety｜minimum factor of safety
+GEO_0012	slip surface	/slɪp ˈsɜːfɪs/	n. phr.	滑动面	The critical slip surface passes through the weak layer.	最不利滑动面穿过软弱层。	potential slip surface｜critical slip surface
+GEO_0013	wedge failure	/wedʒ ˈfeɪljə/	n. phr.	楔形破坏	The two joint sets may form a block susceptible to wedge failure.	这两组节理可能形成易发生楔形破坏的块体。	wedge failure mechanism｜assess wedge failure
+GEO_0014	rock bolt	/rɒk bəʊlt/	n. phr.	岩石锚杆	The drawing shows each rock bolt as a short inclined line.	图纸用短斜线表示各根岩石锚杆。	rock bolt pattern｜install rock bolts
+GEO_0015	shotcrete	/ˈʃɒtkriːt/	n.	喷射混凝土	The crew applied shotcrete to the exposed rock surface.	施工队在裸露岩面喷筑了混凝土。	fibre-reinforced shotcrete｜shotcrete lining
+GEO_0016	slope monitoring	/sləʊp ˈmɒnɪtərɪŋ/	n. phr.	边坡监测	Slope monitoring continued throughout the wet season.	边坡监测在整个雨季持续进行。	slope monitoring radar｜slope monitoring plan
+GEO_0017	inclinometer	/ˌɪnklɪˈnɒmɪtə/	n.	测斜仪	The inclinometer detected movement at depth.	测斜仪检测到了深部位移。	borehole inclinometer｜inclinometer profile
+GEO_0018	weak layer	/wiːk ˈleɪə/	n. phr.	软弱层	A thin weak layer was identified in two boreholes.	两个钻孔均识别出一薄层软弱层。	continuous weak layer｜weak layer thickness
+@SURVEY|矿山冶金与总图|CAD、GIS 与测量|18
+SURVEY_0001	topographic survey	/ˌtɒpəˈɡræfɪk ˈsɜːveɪ/	n. phr.	地形测量；地形测量成果	Could you provide the latest topographic survey?	能否提供最新版地形测量资料？	site topographic survey｜topographic survey data
+SURVEY_0002	control point	/kənˈtrəʊl pɔɪnt/	n. phr.	测量控制点	The field team checked the coordinates of the control point.	现场人员复核了测量控制点的坐标。	survey control point｜establish a control point
+SURVEY_0003	benchmark	/ˈbentʃmɑːk/	n.	水准点	The new elevations were tied to the existing benchmark.	新测高程联测至既有水准点。	temporary benchmark｜benchmark elevation	在测量语境指高程基准点。
+SURVEY_0004	coordinate reference system	/kəʊˈɔːdɪnət ˈrefərəns ˈsɪstəm/	n. phr.	坐标参考系统	Both datasets must use the same coordinate reference system.	两套数据必须采用同一坐标参考系统。	projected coordinate reference system｜verify the coordinate reference system	常缩写为 CRS。
+SURVEY_0005	vertical datum	/ˈvɜːtɪkəl ˈdeɪtəm/	n. phr.	高程基准	The survey notes identify the vertical datum for all elevations.	测量说明标明了所有高程采用的高程基准。	local vertical datum｜consistent vertical datum
+SURVEY_0006	easting	/ˈiːstɪŋ/	n.	东坐标	Enter the easting in the first coordinate column.	在第一列坐标栏填写东坐标。	grid easting｜easting coordinate
+SURVEY_0007	northing	/ˈnɔːθɪŋ/	n.	北坐标	The northing places the point above the baseline on the plan.	按该北坐标，该点位于平面图基线以北。	grid northing｜check the northing
+SURVEY_0008	contour line	/ˈkɒntʊə laɪn/	n. phr.	等高线	Closely spaced contour lines indicate steep ground.	密集的等高线表示地势陡峭。	major contour line｜contour interval
+SURVEY_0009	digital terrain model	/ˈdɪdʒɪtəl təˈreɪn ˈmɒdəl/	n. phr.	数字地形模型	The digital terrain model represents the bare ground surface.	数字地形模型表示裸地表面。	build a digital terrain model｜terrain model surface	常缩写为 DTM。
+SURVEY_0010	breakline	/ˈbreɪklaɪn/	n.	地形突变线	Use a breakline to represent the top of the cut slope.	用地形突变线表示挖方边坡坡顶。	surface breakline｜capture a breakline
+SURVEY_0011	point cloud	/pɔɪnt klaʊd/	n. phr.	点云	The point cloud includes both vegetation and ground returns.	点云同时包含植被和地面回波点。	filter the point cloud｜registered point cloud
+SURVEY_0012	orthophoto	/ˈɔːθəʊˌfəʊtəʊ/	n.	正射影像	The orthophoto helps identify the existing access tracks.	正射影像有助于识别既有便道。	georeferenced orthophoto｜orthophoto mosaic
+SURVEY_0013	chainage	/ˈtʃeɪnɪdʒ/	n.	桩号；线路里程	The culvert is located at chainage 1+250.	涵洞位于桩号 1+250 处。	chainage marker｜at chainage 1+250	北美图纸常用 station 表示线性桩号。
+SURVEY_0014	offset	/ˈɒfset/	n.	偏距	The sign is located at an offset of five metres from the centreline.	该标志距道路中心线的横向偏距为五米。	horizontal offset｜measure the offset
+SURVEY_0015	centreline	/ˈsentəlaɪn/	n.	中心线	The new centreline follows the ridge for two kilometres.	新中心线沿山脊延伸两公里。	road centreline｜centreline alignment	美式拼写 centerline。
+SURVEY_0016	longitudinal profile	/ˌlɒŋɡɪˈtjuːdɪnəl ˈprəʊfaɪl/	n. phr.	纵断面	The longitudinal profile shows the two vertical curves.	纵断面图显示了两条竖曲线。	road longitudinal profile｜existing longitudinal profile
+SURVEY_0017	cross-section	/ˈkrɒs sekʃən/	n.	横断面；剖面	This cross-section cuts through the ditch at its deepest point.	该横断面通过排水沟最深处。	typical cross-section｜draw a cross-section
+SURVEY_0018	as-built survey	/ˌæz ˈbɪlt ˈsɜːveɪ/	n. phr.	竣工测量	The as-built survey identified a small shift in the pipe alignment.	竣工测量发现管线线位有少量偏移。	as-built survey data｜complete an as-built survey
+@SAFE|矿山冶金与总图|安全与施工管理|18
+SAFE_0001	site induction	/saɪt ɪnˈdʌkʃən/	n. phr.	入场培训；入场安全教育	All visitors must complete the site induction before entering the mine.	所有访客进入矿区前须完成入场安全培训。	site induction session｜attend a site induction
+SAFE_0002	personal protective equipment	/ˈpɜːsənəl prəˈtektɪv ɪˈkwɪpmənt/	n. phr.	个体防护装备	The site notice lists the required personal protective equipment.	现场告示列出了所需的个体防护装备。	wear personal protective equipment｜required PPE	常缩写为 PPE。
+SAFE_0003	high-visibility vest	/ˌhaɪ vɪzəˈbɪləti vest/	n. phr.	高可视性反光背心	Please wear a high-visibility vest in the loading area.	请在装卸区穿反光背心。	orange high-visibility vest｜put on a high-visibility vest
+SAFE_0004	exclusion zone	/ɪkˈskluːʒən zəʊn/	n. phr.	禁入区；警戒隔离区	The signs show the boundary of the exclusion zone.	标志标明了禁入区边界。	establish an exclusion zone｜equipment exclusion zone
+SAFE_0005	traffic management plan	/ˈtræfɪk ˈmænɪdʒmənt plæn/	n. phr.	交通组织与管理方案	The traffic management plan separates pedestrians from heavy vehicles.	交通管理方案将行人与重型车辆分流。	temporary traffic management plan｜update the traffic management plan
+SAFE_0006	safety berm	/ˈseɪfti bɜːm/	n. phr.	安全挡堤；道路防护挡墙	The inspection team noted a damaged section of the safety berm.	检查小组记录了安全挡堤的一处受损路段。	roadside safety berm｜safety berm inspection
+SAFE_0007	toolbox talk	/ˈtuːlbɒks tɔːk/	n. phr.	班前安全交底	The supervisor discussed vehicle blind spots during the toolbox talk.	主管在班前会上讲了车辆盲区。	daily toolbox talk｜hold a toolbox talk
+SAFE_0008	permit to work	/pəˈmɪt tə wɜːk/	n. phr.	作业许可证	The supervisor checked the permit to work at the start of the shift.	主管在开班时检查了作业许可证。	issue a permit to work｜permit-to-work system
+SAFE_0009	lockout and tagout	/ˈlɒkaʊt ən ˈtæɡaʊt/	n. phr.	上锁挂牌	The maintenance induction covers lockout and tagout.	维修入场培训包含上锁挂牌内容。	lockout and tagout procedure｜lockout and tagout training	常见简称 LOTO。
+SAFE_0010	near miss	/nɪə mɪs/	n. phr.	未遂事件；险肇事件	The crew reported a near miss at the intersection.	班组报告了交叉口发生的一起未遂事件。	report a near miss｜near-miss investigation
+SAFE_0011	emergency muster point	/ɪˈmɜːdʒənsi ˈmʌstə pɔɪnt/	n. phr.	应急集合点	The emergency muster point is beside the main gate.	应急集合点位于主大门旁。	proceed to the muster point｜designated muster point
+SAFE_0012	method statement	/ˈmeθəd ˈsteɪtmənt/	n. phr.	施工方法说明；施工方案	Submit the method statement before starting the installation.	安装前请提交施工方案。	construction method statement｜review the method statement
+SAFE_0013	inspection and test plan	/ɪnˈspekʃən ən test plæn/	n. phr.	检验与试验计划	The inspection and test plan identifies the hold points.	检验与试验计划列出了停检点。	approve the inspection and test plan｜ITP requirements	常缩写为 ITP。
+SAFE_0014	hold point	/həʊld pɔɪnt/	n. phr.	停检点	Backfilling must wait until the hold point is released.	停检点放行后才能回填。	release a hold point｜mandatory hold point
+SAFE_0015	non-conformance report	/ˌnɒnkənˈfɔːməns rɪˈpɔːt/	n. phr.	不符合项报告	The inspector issued a non-conformance report for the damaged coating.	检查人员就涂层损坏出具了不符合项报告。	close out a non-conformance report｜raise a non-conformance report	常缩写为 NCR。
+SAFE_0016	punch list	/pʌntʃ lɪst/	n. phr.	竣工待整改清单	Three minor items remain on the punch list.	竣工待整改清单上还有三项小问题。	punch list item｜close out the punch list
+SAFE_0017	site walkdown	/saɪt ˈwɔːkdaʊn/	n. phr.	现场巡视；现场逐项核查	The team completed a site walkdown before signing off the work.	团队在签认施工成果前完成了现场巡视核查。	conduct a site walkdown｜joint site walkdown
+SAFE_0018	commissioning	/kəˈmɪʃənɪŋ/	n.	调试；投运准备	Commissioning began after the electrical checks were complete.	电气检查完成后开始调试。	cold commissioning｜commissioning schedule
+@AIR|海外出差与旅游|机场与入境|20
+AIR_0001	check in	/tʃek ɪn/	phr. v.	办理值机	You can check in online the day before your flight.	你可以在航班起飞前一天在线值机。	check in online｜check in for a flight	动词分开写，名词或定语常写 check-in。
+AIR_0002	boarding pass	/ˈbɔːdɪŋ pɑːs/	n. phr.	登机牌	May I see your boarding pass, please?	请出示您的登机牌。	print a boarding pass｜mobile boarding pass
+AIR_0003	carry-on baggage	/ˈkæri ɒn ˈbæɡɪdʒ/	n. phr.	随身行李	Is this bag small enough to count as carry-on baggage?	这个包的尺寸符合随身行李要求吗？	carry-on baggage allowance｜stow carry-on baggage
+AIR_0004	checked baggage	/tʃekt ˈbæɡɪdʒ/	n. phr.	托运行李	My tools are packed in my checked baggage.	我的工具装在托运行李里。	checked baggage allowance｜collect checked baggage
+AIR_0005	baggage claim	/ˈbæɡɪdʒ kleɪm/	n. phr.	行李提取处	We will meet you at baggage claim.	我们会在行李提取处等你。	baggage claim area｜follow signs to baggage claim
+AIR_0006	connecting flight	/kəˈnektɪŋ flaɪt/	n. phr.	转机航班	My connecting flight leaves in less than an hour.	我的转机航班不到一小时就要起飞了。	miss a connecting flight｜catch a connecting flight
+AIR_0007	layover	/ˈleɪəʊvə/	n.	转机停留	We have a four-hour layover in Singapore.	我们在新加坡要等四小时转机。	long layover｜overnight layover
+AIR_0008	gate change	/ɡeɪt tʃeɪndʒ/	n. phr.	登机口变更	The airline announced a gate change just before boarding.	航空公司在登机前刚宣布更换登机口。	gate change notification｜check for a gate change
+AIR_0009	aisle seat	/aɪl siːt/	n. phr.	靠过道座位	Could I have an aisle seat if one is available?	如果还有空位，可以给我一个靠过道的座位吗？	request an aisle seat｜book an aisle seat
+AIR_0010	departure lounge	/dɪˈpɑːtʃə laʊndʒ/	n. phr.	候机区	Call me when you reach the departure lounge.	你到候机区后给我打个电话。	wait in the departure lounge｜airport departure lounge
+AIR_0011	flight has been cancelled	/flaɪt həz biːn ˈkænsəld/	phrase	航班已取消	Our flight has been cancelled. Can you put us on the next one?	我们的航班取消了，能帮我们改签到下一班吗？	rebook a cancelled flight｜flight cancellation	美式拼写 canceled。
+AIR_0012	baggage checked through	/ˈbæɡɪdʒ tʃekt θruː/	phrase	行李直挂	Is my baggage checked through to the final destination?	我的行李是直接托运到最终目的地吗？	check the bag through｜checked through to Perth
+AIR_0013	passport control	/ˈpɑːspɔːt kənˈtrəʊl/	n. phr.	护照检查；边检	Pick up your luggage after passport control.	过完边检后再提取行李。	go through passport control｜passport control queue
+AIR_0014	purpose of your visit	/ˈpɜːpəs əv jɔː ˈvɪzɪt/	phrase	来访目的	What is the purpose of your visit?	您此次来访的目的是什么？	purpose of travel｜state your purpose
+AIR_0015	business trip	/ˈbɪznəs trɪp/	n. phr.	商务出差	I am here on a business trip to visit a mine site.	我来这里出差，计划考察一处矿山。	go on a business trip｜a short business trip
+AIR_0016	return ticket	/rɪˈtɜːn ˈtɪkɪt/	n. phr.	往返票；返程机票	I can show you my return ticket if needed.	如有需要，我可以出示返程机票。	book a return ticket｜show a return ticket
+AIR_0017	customs declaration	/ˈkʌstəmz ˌdekləˈreɪʃən/	n. phr.	海关申报	Complete the customs declaration before leaving the baggage area.	离开行李区前请完成海关申报。	customs declaration form｜submit a customs declaration
+AIR_0018	declare	/dɪˈkleə/	v.	申报	Do I need to declare these food items?	这些食品需要申报吗？	goods to declare｜nothing to declare
+AIR_0019	travel insurance	/ˈtrævəl ɪnˈʃʊərəns/	n. phr.	旅行保险	Keep a copy of your travel insurance details with you.	随身保留一份旅行保险资料。	travel insurance policy｜travel insurance provider
+AIR_0020	lost luggage	/lɒst ˈlʌɡɪdʒ/	n. phr.	遗失行李	Where can I file a report for lost luggage?	我在哪里可以报失行李？	lost luggage desk｜report lost luggage
+@TRIP|海外出差与旅游|住宿、交通与现场接待|20
+TRIP_0001	reservation	/ˌrezəˈveɪʃən/	n.	预订	I have a reservation under the name Chen.	我用陈姓预订了房间。	confirm a reservation｜hotel reservation
+TRIP_0002	front desk	/frʌnt desk/	n. phr.	前台	Please leave the spare key at the front desk.	请把备用钥匙留在前台。	front desk staff｜call the front desk
+TRIP_0003	room deposit	/ruːm dɪˈpɒzɪt/	n. phr.	住宿押金	When will the room deposit be released?	住宿押金什么时候退回？	refundable room deposit｜pay a room deposit
+TRIP_0004	checkout time	/ˈtʃekaʊt taɪm/	n. phr.	退房时间	What time is checkout tomorrow?	明天几点之前退房？	late checkout｜confirm the checkout time
+TRIP_0005	issue an invoice	/ˈɪʃuː ən ˈɪnvɔɪs/	v. phr.	开具发票	Could you issue an invoice for my stay?	能否为我的住宿开具发票？	issue a tax invoice｜invoice for accommodation
+TRIP_0006	shuttle service	/ˈʃʌtəl ˈsɜːvɪs/	n. phr.	接驳车服务	Does the hotel offer a shuttle service to the airport?	酒店提供去机场的接驳车服务吗？	airport shuttle service｜complimentary shuttle service
+TRIP_0007	pick-up point	/ˈpɪk ʌp pɔɪnt/	n. phr.	上车点；接人地点	I will wait at the designated pick-up point.	我会在指定上车点等候。	hotel pick-up point｜confirm the pick-up point
+TRIP_0008	one-way fare	/ˌwʌn ˈweɪ feə/	n. phr.	单程票价	How much is the one-way fare to the city centre?	去市中心的单程票价是多少？	adult one-way fare｜pay a one-way fare
+TRIP_0009	transfer station	/ˈtrænsfɜː ˈsteɪʃən/	n. phr.	换乘站	Get off at the next transfer station and take the green line.	在下一座换乘站下车，换乘绿线。	next transfer station｜rail transfer station
+TRIP_0010	toll road	/təʊl rəʊd/	n. phr.	收费公路	The route to the airport includes a toll road.	去机场的路线经过一段收费公路。	avoid toll roads｜toll road charge
+TRIP_0011	rental car	/ˈrentəl kɑː/	n. phr.	租用汽车；租车	The rental car has to be returned with a full tank.	租用的汽车须加满油归还。	pick up a rental car｜return a rental car
+TRIP_0012	drop off	/drɒp ɒf/	phr. v.	在某处放下乘客或物品；送到	Could you drop me off at the main gate?	能把我送到主大门吗？	drop off a passenger｜drop off the keys
+TRIP_0013	expense receipt	/ɪkˈspens rɪˈsiːt/	n. phr.	报销用收据	Keep the expense receipt for the taxi journey.	请保留出租车行程的报销收据。	digital expense receipt｜attach an expense receipt
+TRIP_0014	cash withdrawal	/kæʃ wɪðˈdrɔːəl/	n. phr.	取现	Is there a fee for cash withdrawals at this machine?	这台机器取现会收费吗？	cash withdrawal limit｜cash withdrawal fee
+TRIP_0015	foreign transaction fee	/ˈfɒrən trænˈzækʃən fiː/	n. phr.	境外交易手续费	Does this card charge a foreign transaction fee?	这张卡收取境外交易手续费吗？	no foreign transaction fee｜avoid foreign transaction fees
+TRIP_0016	site access pass	/saɪt ˈækses pɑːs/	n. phr.	现场通行证	Collect your site access pass from the security office.	请到安保办公室领取现场通行证。	temporary site access pass｜issue a site access pass
+TRIP_0017	visitor escort	/ˈvɪzɪtər ˈeskɔːt/	n. phr.	访客陪同人员	Your visitor escort will meet you at the gate.	访客陪同人员会在大门口接你。	assign a visitor escort｜wait for your escort
+TRIP_0018	site visit itinerary	/saɪt ˈvɪzɪt aɪˈtɪnərəri/	n. phr.	现场考察行程	The site visit itinerary includes a stop at the process plant.	考察行程包括参观工艺厂区。	confirm the site visit itinerary｜draft itinerary
+TRIP_0019	please call a doctor	/pliːz kɔːl ə ˈdɒktə/	sentence	请叫医生	Please call a doctor. My colleague is feeling unwell.	请叫医生。我同事身体不舒服。	call a doctor｜feel unwell
+TRIP_0020	nearest pharmacy	/ˈnɪərɪst ˈfɑːməsi/	n. phr.	最近的药店	Could you tell me where the nearest pharmacy is?	能告诉我最近的药店在哪里吗？	find the nearest pharmacy｜directions to the pharmacy
+@DAILY|日常高频英语|日常服务与沟通|20
+DAILY_0001	make an appointment	/meɪk ən əˈpɔɪntmənt/	v. phr.	预约	I would like to make an appointment for Friday morning.	我想约周五上午。	make an appointment online｜cancel an appointment
+DAILY_0002	available	/əˈveɪləbəl/	adj.	有空的；可用的	Are you available after lunch?	午饭后你有空吗？	available this afternoon｜make yourself available
+DAILY_0003	reschedule	/ˌriːˈʃedjuːl/	v.	另约时间；重新安排	Can we reschedule our call for tomorrow?	能把我们的通话改到明天吗？	reschedule an appointment｜reschedule for next week
+DAILY_0004	on my way	/ɒn maɪ weɪ/	phrase	我在路上；我这就出发	I am on my way and should be there in ten minutes.	我已经在路上了，大概十分钟后到。	on my way home｜already on my way
+DAILY_0005	run late	/rʌn leɪt/	v. phr.	要迟到；晚点	I am running late because the train stopped.	火车停了，我可能要迟到。	run a few minutes late｜let someone know you are running late
+DAILY_0006	give me a hand	/ɡɪv mi ə hænd/	phrase	帮我一把	Could you give me a hand with this box?	能帮我搬一下这个箱子吗？	give someone a hand｜give me a hand with the bags
+DAILY_0007	could you say that again?	/kəd ju seɪ ðæt əˈɡen/	sentence	能再说一遍吗？	Could you say that again a little more slowly?	能稍微慢一点再说一遍吗？	say that again｜speak more slowly
+DAILY_0008	what do you mean by…?	/wɒt də ju miːn baɪ/	sentence	你说的……是什么意思？	What do you mean by a temporary closure?	你说的临时关闭是什么意思？	what do you mean by that?｜could you explain what you mean?
+DAILY_0009	just around the corner	/dʒʌst əˈraʊnd ðə ˈkɔːnə/	phrase	就在拐角附近；就在不远处	The café is just around the corner.	咖啡馆就在拐角那里。	right around the corner｜a shop around the corner
+DAILY_0010	across from	/əˈkrɒs frɒm/	prep. phr.	在……对面	The entrance is across from the bank.	入口在银行对面。	directly across from｜across from the station
+DAILY_0011	eat in or take away?	/iːt ɪn ɔː teɪk əˈweɪ/	sentence	堂食还是外带？	Would you like to eat in or take away?	您想在这里吃还是带走？	order to take away｜eat in today	北美外带常说 to go。
+DAILY_0012	still water	/stɪl ˈwɔːtə/	n. phr.	无气泡水	We will have two bottles of still water, please.	请给我们两瓶无气泡水。	still or sparkling water｜a glass of still water
+DAILY_0013	separate bills	/ˈsepərət bɪlz/	n. phr.	分开结账的账单	Could we have separate bills, please?	可以给我们分开结账吗？	ask for separate bills｜split the bill
+DAILY_0014	food allergy	/fuːd ˈælədʒi/	n. phr.	食物过敏	Please tell us if you have any food allergies.	如果您有任何食物过敏，请告诉我们。	have a food allergy｜food allergy information
+DAILY_0015	refund	/ˈriːfʌnd/	n.	退款	I would like a refund for this item.	我想退掉这件商品并退款。	request a refund｜full refund	名词常重读首音节，动词常重读第二音节。
+DAILY_0016	out of stock	/aʊt əv stɒk/	phrase	缺货	That size is out of stock at the moment.	那个尺码目前缺货。	currently out of stock｜temporarily out of stock
+DAILY_0017	try it on	/traɪ ɪt ɒn/	v. phr.	试穿；试戴	Where can I try it on?	我可以在哪儿试穿？	try on a jacket｜try these shoes on
+DAILY_0018	get in touch	/ɡet ɪn tʌtʃ/	v. phr.	取得联系	I will get in touch when I know the exact date.	确定具体日期后我会联系你。	get in touch by email｜get in touch with the team
+DAILY_0019	sounds good to me	/saʊndz ɡʊd tə miː/	sentence	我觉得可以	Friday works for me. That sounds good to me.	周五我有空。我觉得可以。	that sounds good｜Friday works for me
+DAILY_0020	never mind	/ˈnevə maɪnd/	interj.	没关系；不用了	Never mind. I found the address on my phone.	没关系，我在手机上找到地址了。	never mind about that｜oh, never mind
+@MEET|商务及工程会议|会议沟通与跟进|20
+MEET_0001	agenda	/əˈdʒendə/	n.	会议议程	Drainage is the first item on today's agenda.	排水是今天议程的第一项。	set the agenda｜agenda item
+MEET_0002	kick-off meeting	/ˈkɪk ɒf ˈmiːtɪŋ/	n. phr.	项目启动会	We will agree on the review process at the kick-off meeting.	我们将在项目启动会上确定审查流程。	project kick-off meeting｜hold a kick-off meeting
+MEET_0003	status update	/ˈsteɪtəs ˈʌpdeɪt/	n. phr.	进展通报	Could each team give a brief status update?	能请各团队简要通报一下进展吗？	weekly status update｜provide a status update
+MEET_0004	walk us through	/wɔːk ʌs θruː/	v. phr.	带我们逐步了解	Could you walk us through the revised layout?	能带我们逐步看一下修订后的布置吗？	walk us through the options｜walk me through the process
+MEET_0005	clarify	/ˈklærɪfaɪ/	v.	澄清；说明清楚	Could you clarify who owns this interface?	能明确一下这个接口由谁负责吗？	clarify a point｜clarify the scope
+MEET_0006	could you elaborate?	/kəd ju ɪˈlæbəreɪt/	sentence	能详细说明一下吗？	Could you elaborate on the access constraints?	能详细说明一下通行限制吗？	elaborate on the proposal｜could you elaborate a little?
+MEET_0007	from our perspective	/frɒm aʊə pəˈspektɪv/	phrase	从我们的角度看	From our perspective, the northern route is easier to maintain.	从我们的角度看，北线更容易维护。	from a design perspective｜from the client's perspective
+MEET_0008	raise a concern	/reɪz ə kənˈsɜːn/	v. phr.	提出顾虑	I would like to raise a concern about the haul road crossing.	我想提出对矿山运输道路交叉口的一个顾虑。	raise a safety concern｜raise a concern about access
+MEET_0009	trade-off	/ˈtreɪd ɒf/	n.	权衡；取舍	There is a trade-off between shorter haul distance and lower earthwork quantities.	缩短运距与减少土石方量之间需要权衡。	assess the trade-off｜cost and schedule trade-off
+MEET_0010	alternative option	/ɔːlˈtɜːnətɪv ˈɒpʃən/	n. phr.	备选方案	We should look at an alternative option before committing.	正式确定之前，我们应当看一下备选方案。	evaluate an alternative option｜present an alternative option
+MEET_0011	reach a consensus	/riːtʃ ə kənˈsensəs/	v. phr.	达成共识	The teams reached a consensus on the access route.	各团队就进场路线达成了共识。	reach a consensus on scope｜work towards a consensus
+MEET_0012	in principle	/ɪn ˈprɪnsəpəl/	phrase	原则上	We agree in principle, subject to the survey results.	我们原则上同意，具体取决于测量结果。	approve in principle｜agree in principle
+MEET_0013	action item	/ˈækʃən ˈaɪtəm/	n. phr.	待办事项；会议行动项	The revised drawing is an action item for the civil team.	修订图纸是土建组需落实的一项行动。	assign an action item｜close an action item
+MEET_0014	person responsible	/ˈpɜːsən rɪˈspɒnsəbəl/	n. phr.	负责人	Please add the person responsible and the due date to each action item.	请为每项待办事项补上负责人和截止日期。	name the person responsible｜person responsible for follow-up
+MEET_0015	due date	/djuː deɪt/	n. phr.	截止日期	Can we move the due date to next Tuesday?	能把截止日期改到下周二吗？	confirm the due date｜meet the due date
+MEET_0016	meeting minutes	/ˈmiːtɪŋ ˈmɪnɪts/	n. phr.	会议纪要	The meeting minutes record the decision and the assigned actions.	会议纪要记录了决定和分工。	circulate the meeting minutes｜approve the meeting minutes
+MEET_0017	follow up on	/ˈfɒləʊ ʌp ɒn/	phr. v.	跟进	I will follow up on the missing survey files.	我会跟进缺失的测量文件。	follow up on an action｜follow up by email
+MEET_0018	defer a decision	/dɪˈfɜːr ə dɪˈsɪʒən/	v. phr.	推迟作出决定	We agreed to defer a decision until the test results arrive.	我们同意等试验结果出来再作决定。	defer a final decision｜defer the decision until Friday
+MEET_0019	schedule conflict	/ˈʃedjuːl ˈkɒnflɪkt/	n. phr.	时间安排冲突	I have a schedule conflict at ten. Could we meet at eleven?	我十点有时间冲突。我们能十一点见吗？	resolve a schedule conflict｜avoid a schedule conflict
+MEET_0020	next steps	/nekst steps/	n. phr.	后续步骤；下一步工作	Let's confirm the next steps before we close.	结束前，让我们确认下一步工作。	agree on the next steps｜outline the next steps
+@WRITE|工程文件与技术写作|图纸、规范与技术邮件|20
+WRITE_0001	basis of design	/ˈbeɪsɪs əv dɪˈzaɪn/	n. phr.	设计依据；设计基础文件	The basis of design lists the assumptions used for the study.	设计基础文件列出了本研究采用的假设。	basis of design report｜update the basis of design	文件名常缩写为 BoD。
+WRITE_0002	design criteria	/dɪˈzaɪn kraɪˈtɪəriə/	n. phr.	设计准则；设计标准参数	The design criteria specify the required traffic loading.	设计准则规定了所需的交通荷载。	project design criteria｜adopt design criteria
+WRITE_0003	scope of work	/skəʊp əv wɜːk/	n. phr.	工作范围	The scope of work includes the access road and the site drains.	工作范围包括进场道路和场地排水设施。	confirm the scope of work｜within the scope of work
+WRITE_0004	technical specification	/ˈteknɪkəl ˌspesɪfɪˈkeɪʃən/	n. phr.	技术规范；技术规格书	The technical specification describes the material testing requirements.	技术规范说明了材料检测要求。	technical specification for earthworks｜comply with the technical specification
+WRITE_0005	bill of quantities	/bɪl əv ˈkwɒntətiz/	n. phr.	工程量清单	The revised bill of quantities includes the drainage structures.	修订后的工程量清单纳入了排水构筑物。	priced bill of quantities｜prepare the bill of quantities	常缩写为 BoQ。
+WRITE_0006	drawing register	/ˈdrɔːɪŋ ˈredʒɪstə/	n. phr.	图纸台账；图纸目录	The drawing register shows the latest revision of each drawing.	图纸台账列出了每张图纸的最新修订版。	update the drawing register｜maintain a drawing register
+WRITE_0007	revision cloud	/rɪˈvɪʒən klaʊd/	n. phr.	修订云线	The revision cloud highlights the relocated crossing.	修订云线标出了移动后的交叉位置。	add a revision cloud｜shown inside the revision cloud
+WRITE_0008	issued for review	/ˈɪʃuːd fə rɪˈvjuː/	phrase	发布供审查	This drawing is issued for review.	此图纸发布供审查。	mark as issued for review｜issued for internal review	状态缩写应以项目文件控制规则为准。
+WRITE_0009	issued for construction	/ˈɪʃuːd fə kənˈstrʌkʃən/	phrase	发布供施工	Use the drawings issued for construction for setting out.	施工放样请使用发布供施工的图纸。	issued for construction drawing｜IFC package	在文件状态语境下常缩写为 IFC。
+WRITE_0010	request for information	/rɪˈkwest fər ˌɪnfəˈmeɪʃən/	n. phr.	信息请求；工程澄清单	Raise a request for information if the connection detail is unclear.	如连接详图不清楚，请提交工程澄清单。	submit a request for information｜respond to an RFI	常缩写为 RFI。
+WRITE_0011	design deliverable	/dɪˈzaɪn dɪˈlɪvərəbəl/	n. phr.	设计交付成果	The report is a design deliverable for this phase.	该报告是本阶段的设计交付成果。	design deliverable list｜submit a design deliverable
+WRITE_0012	interface point	/ˈɪntəfeɪs pɔɪnt/	n. phr.	接口点；专业或合同分界点	The two contracts share an interface point at the pump station.	两份合同的接口点在泵站。	define an interface point｜interface point coordinates
+WRITE_0013	tie-in point	/ˈtaɪ ɪn pɔɪnt/	n. phr.	接驳点	The drawing marks the tie-in point to the existing pipeline.	图纸标出了与既有管道的接驳点。	existing tie-in point｜confirm the tie-in point
+WRITE_0014	subject to approval	/ˈsʌbdʒɪkt tu əˈpruːvəl/	phrase	须经批准	The proposed alignment is subject to approval by the client.	拟定线位须经业主批准。	subject to final approval｜subject to written approval
+WRITE_0015	in accordance with	/ɪn əˈkɔːdəns wɪð/	prep. phr.	依据；按照	The samples shall be tested in accordance with the specification.	试样应按技术规范进行检测。	in accordance with the contract｜in accordance with the specification
+WRITE_0016	unless otherwise noted	/ənˈles ˈʌðəwaɪz ˈnəʊtɪd/	phrase	除非另有注明	All dimensions are in millimetres unless otherwise noted.	除非另有注明，所有尺寸均以毫米计。	unless otherwise specified｜unless otherwise indicated
+WRITE_0017	verify on site	/ˈverɪfaɪ ɒn saɪt/	v. phr.	现场复核	We need to verify the road gradient on site.	我们需要现场复核道路纵坡。	verify dimensions on site｜verify existing levels on site
+WRITE_0018	realign where necessary	/ˌriːəˈlaɪn weə ˈnesəsəri/	v. phr.	在必要位置改线	The existing road will be realigned where necessary.	现状道路将在必要路段进行改线。	realign the access road｜realign the pipeline where necessary
+WRITE_0019	for your review	/fə jɔː rɪˈvjuː/	phrase	供您审阅	The revised drainage plan is attached for your review.	随函附上修订后的排水图，供您审阅。	submit for your review｜attached for your review
+WRITE_0020	please advise	/pliːz ədˈvaɪz/	phrase	请告知；请指示	Please advise whether we can proceed with the revised layout.	请告知我们能否按修订后的布置继续推进。	please advise on the next step｜please advise whether
+@LIFE|健身、摄影与个人兴趣|健身与摄影|20
+LIFE_0001	warm-up	/ˈwɔːm ʌp/	n.	热身	I do a short warm-up before lifting.	我在练力量前会简单热身。	dynamic warm-up｜five-minute warm-up	名词常写 warm-up，动词写 warm up。
+LIFE_0002	cool-down	/ˈkuːl daʊn/	n.	放松整理活动	We finished the session with a five-minute cool-down.	训练结束时，我们做了五分钟的放松整理活动。	cool-down routine｜gentle cool-down
+LIFE_0003	repetition	/ˌrepəˈtɪʃən/	n.	一次重复动作	The trainer asked me to slow down each repetition.	教练让我放慢每一次重复动作。	perform ten repetitions｜number of repetitions	健身口语常简称 rep。
+LIFE_0004	set	/set/	n.	一组动作	Rest for a minute between sets.	每组动作之间休息一分钟。	three sets｜last set
+LIFE_0005	range of motion	/reɪndʒ əv ˈməʊʃən/	n. phr.	关节活动范围	Use a comfortable range of motion during the exercise.	做这个动作时，采用自己感觉舒适的活动幅度。	full range of motion｜limited range of motion
+LIFE_0006	spotter	/ˈspɒtə/	n.	健身保护员；辅助保护者	Could you be my spotter for this set?	这一组你能帮我保护一下吗？	ask for a spotter｜train with a spotter
+LIFE_0007	resistance band	/rɪˈzɪstəns bænd/	n. phr.	阻力带；弹力带	I packed a resistance band for the trip.	我带了一条弹力带出门。	light resistance band｜resistance band exercises
+LIFE_0008	heart rate	/hɑːt reɪt/	n. phr.	心率	My watch tracks my heart rate during the run.	跑步时手表会记录我的心率。	resting heart rate｜monitor heart rate
+LIFE_0009	pace	/peɪs/	n.	配速；步速	I kept an easy pace for the first kilometre.	第一公里我保持轻松的配速。	running pace｜steady pace
+LIFE_0010	recovery day	/rɪˈkʌvəri deɪ/	n. phr.	恢复日	Friday is my recovery day.	周五是我的恢复日。	active recovery day｜plan a recovery day
+LIFE_0011	shutter speed	/ˈʃʌtə spiːd/	n. phr.	快门速度	A faster shutter speed helped freeze the cyclist's motion.	更快的快门速度定格了骑行者的动作。	fast shutter speed｜set the shutter speed
+LIFE_0012	aperture	/ˈæpətʃə/	n.	光圈	A wider aperture softened the background.	更大的光圈让背景更虚化。	wide aperture｜aperture priority
+LIFE_0013	focal length	/ˈfəʊkəl leŋθ/	n. phr.	焦距	I used a longer focal length to frame the distant ridge.	我用较长的焦距构图，拍摄远处的山脊。	fixed focal length｜equivalent focal length
+LIFE_0014	depth of field	/depθ əv fiːld/	n. phr.	景深	A shallow depth of field separates the subject from the background.	浅景深让主体与背景分离。	shallow depth of field｜increase the depth of field
+LIFE_0015	white balance	/waɪt ˈbæləns/	n. phr.	白平衡	I adjusted the white balance under the warm indoor lighting.	在偏暖的室内灯光下，我调整了白平衡。	auto white balance｜set the white balance
+LIFE_0016	exposure compensation	/ɪkˈspəʊʒə ˌkɒmpənˈseɪʃən/	n. phr.	曝光补偿	I increased exposure compensation to brighten the snow.	我增加了曝光补偿，让积雪显得更亮。	positive exposure compensation｜adjust exposure compensation
+LIFE_0017	backlighting	/ˈbæklaɪtɪŋ/	n.	逆光照明；背光	Backlighting made the dust visible against the dark trees.	逆光让扬尘在深色树木的衬托下清晰可见。	strong backlighting｜shoot with backlighting
+LIFE_0018	burst mode	/bɜːst məʊd/	n. phr.	连拍模式	Use burst mode to capture several frames in quick succession.	用连拍模式快速连续拍摄多帧画面。	switch to burst mode｜shoot in burst mode
+LIFE_0019	tripod	/ˈtraɪpɒd/	n.	三脚架	I mounted the camera on a tripod for the long exposure.	为了长曝光，我把相机装在三脚架上。	lightweight tripod｜set up a tripod
+LIFE_0020	composition	/ˌkɒmpəˈzɪʃən/	n.	构图	The diagonal road gives the composition a clear direction.	斜向延伸的道路为画面构图提供了清晰的走向。	balanced composition｜improve the composition
