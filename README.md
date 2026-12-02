@@ -12,5 +12,5 @@
 
 ## 源码与数据
 
-- [构建、发布和使用说明](../MineEnglish/README.md)
-- [词库来源与许可](../MineEnglish/lexicon/sources.txt)
+- [构建、发布和使用说明](MineEnglish/README.md)
+- [词库来源与许可](MineEnglish/lexicon/sources.txt)
