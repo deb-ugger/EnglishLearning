@@ -1,5 +1,6 @@
 package com.mineenglish.fieldbook;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -12,14 +13,16 @@ final class UpdateRelease {
     static final int MAX_FEED_SIZE = 32 * 1024;
     final int versionCode;
     final String versionName, changes, sha256;
+    final String history;
     final long size;
 
-    private UpdateRelease(int versionCode, String versionName, String changes, String sha256, long size) {
+    private UpdateRelease(int versionCode, String versionName, String changes, String sha256, long size, String history) {
         this.versionCode = versionCode;
         this.versionName = versionName;
         this.changes = changes;
         this.sha256 = sha256;
         this.size = size;
+        this.history = history;
     }
 
     String filename() { return "mine-english-" + versionCode + ".apk"; }
@@ -42,12 +45,21 @@ final class UpdateRelease {
         long size = release.getLong("size");
         if (release.getInt("format") != 1 || !packageName.equals(release.getString("packageName"))
                 || version < 1 || version > Integer.MAX_VALUE || release.getDouble("versionCode") != version
-                || !name.matches("[0-9][0-9A-Za-z.-]{0,39}") || changes.length() > 1500
+                || !name.matches(UpdateHistory.VERSION_FORMAT) || changes.length() > 1500
                 || !digest.matches("[0-9a-f]{64}") || size < 1 || size > MAX_APK_SIZE
                 || release.getDouble("size") != size) {
             throw new IOException("更新清单内容无效");
         }
-        return new UpdateRelease((int) version, name, changes, digest, size);
+        String history = "";
+        if (release.has("history")) {
+            JSONArray array = release.getJSONArray("history");
+            java.util.List<UpdateHistory.Entry> verified = UpdateHistory.parse(array);
+            if (verified.isEmpty() || verified.get(0).code != version || !verified.get(0).version.equals(name)) {
+                throw new IOException("版本历史和当前更新不一致");
+            }
+            history = array.toString();
+        }
+        return new UpdateRelease((int) version, name, changes, digest, size, history);
     }
 
     static String hex(byte[] bytes) {

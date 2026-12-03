@@ -50,6 +50,7 @@ $delivery = Join-Path $output '矿山工程英语.apk'
 Invoke-BuildTool $Python @((Join-Path $PSScriptRoot 'export-lexicon.py'), '--output', $output)
 Copy-Item -LiteralPath (Join-Path $output '矿山工程英语词库.json') -Destination (Join-Path $assets 'MineEnglish.json')
 Copy-Item -LiteralPath (Join-Path $output '矿山工程英语词库来源与许可.txt') -Destination (Join-Path $assets 'LexiconSources.txt')
+Copy-Item -LiteralPath (Join-Path $project 'releases/history.json') -Destination (Join-Path $assets 'UpdateHistory.json')
 Invoke-BuildTool $aapt @('compile', '--dir', (Join-Path $source 'res'), '-o', $compiledResources)
 Invoke-BuildTool $aapt @('link', '-I', $packageJar, '--manifest', (Join-Path $source 'AndroidManifest.xml'),
     '-A', $assets, '-o', $base, $compiledResources)

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 
 final class Word {
+    private static final int MAX_ENTRIES = 24_000;
     static final String[] FIELDS = {
         "id", "word", "phonetic", "part_of_speech", "meaning", "category", "subcategory",
         "difficulty", "priority", "example", "example_cn", "collocations", "notes"
@@ -88,7 +89,7 @@ final class Word {
     }
 
     static Map<String, Word> parseJson(JSONArray data) throws JSONException {
-        if (data.length() > 12000) throw new JSONException("单个文件最多包含 12000 条词条");
+        if (data.length() > MAX_ENTRIES) throw new JSONException("单个文件最多包含 " + MAX_ENTRIES + " 条词条");
         Map<String, Word> words = new LinkedHashMap<>();
         for (int i = 0; i < data.length(); i++) accept(words, new Word(data.getJSONObject(i)));
         return words;
@@ -156,7 +157,7 @@ final class Word {
                 closed = false;
                 if (c != ',') {
                     rows.add(row);
-                    if (rows.size() > 12001) throw new JSONException("CSV 词条过多");
+                    if (rows.size() > MAX_ENTRIES + 1) throw new JSONException("CSV 词条过多");
                     row = new ArrayList<>();
                     if (c == '\r' && i + 1 < text.length() && text.charAt(i + 1) == '\n') i++;
                 }
@@ -171,6 +172,7 @@ final class Word {
         if (quoted) throw new JSONException("CSV 引号未闭合");
         row.add(value.toString());
         rows.add(row);
+        if (rows.size() > MAX_ENTRIES + 1) throw new JSONException("CSV 词条过多");
         return rows;
     }
 }

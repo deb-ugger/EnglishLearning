@@ -912,6 +912,7 @@ public final class MainActivity extends Activity {
         ui.add(panel, ui.button("检查更新", false, () -> updates.checkNow(this::showUpdateResult)), 8);
         updateInstall = ui.button("下载并安装", true, this::beginUpdateInstall);
         ui.add(panel, updateInstall, 8);
+        ui.add(panel, ui.button("历史更新", false, this::showUpdateHistory), 8);
 
         updateDialog = new AlertDialog.Builder(this).setTitle("应用更新")
             .setView(scroll).setNegativeButton("关闭", null).create();
@@ -921,6 +922,32 @@ public final class MainActivity extends Activity {
         });
         refreshUpdateUi();
         updateDialog.show();
+    }
+
+    private void showUpdateHistory() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout list = ui.column();
+        ui.pad(list, 20, 12, 20, 18);
+        scroll.addView(list);
+        List<UpdateHistory.Entry> history = updates.history();
+        if (history.isEmpty()) {
+            ui.add(list, ui.text("暂无版本记录", 14, MUTED), 4);
+        }
+        DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("yyyy年M月d日", Locale.SIMPLIFIED_CHINESE);
+        DateTimeFormatter timeFormat = DateTimeFormatter.ofPattern("HH:mm", Locale.SIMPLIFIED_CHINESE);
+        for (UpdateHistory.Entry entry : history) {
+            if (list.getChildCount() > 0) ui.rule(list, LINE, 14);
+            String version = entry.version + (entry.version.equals(updates.installedName) ? "（当前版本）" : "");
+            TextView heading = ui.strong(version, 17, PINE);
+            if (Build.VERSION.SDK_INT >= 28) heading.setAccessibilityHeading(true);
+            ui.add(list, heading, 12);
+            String when = entry.date.format(dateFormat);
+            if (entry.time != null) when += "  " + entry.time.format(timeFormat);
+            ui.add(list, ui.text(when, 13, MUTED), 4);
+            for (String change : entry.changes) ui.add(list, ui.text("•  " + change, 14, INK), 7);
+        }
+        new AlertDialog.Builder(this).setTitle("历史更新").setView(scroll)
+            .setPositiveButton("返回", null).show();
     }
 
     private void refreshUpdateUi() {

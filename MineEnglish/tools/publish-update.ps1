@@ -1,6 +1,7 @@
 param(
     [Parameter(Mandatory = $true)][string]$Apk,
-    [Parameter(Mandatory = $true)][ValidateNotNullOrEmpty()][string]$Notes,
+    [string]$Notes,
+    [string]$PublishedAt,
     [string]$Jdk = $env:JAVA_HOME,
     [string]$Sdk = $env:ANDROID_HOME,
     [string]$Remote = '139.224.119.64',
@@ -36,6 +37,26 @@ if (!$package) { throw 'APK package name or version is invalid.' }
 $code = [int]$package.Matches[0].Groups[1].Value
 $version = $package.Matches[0].Groups[2].Value
 if ($code -lt 3) { throw 'The update feed requires an APK with the online updater.' }
+$historyFile = Join-Path $project 'releases/history.json'
+$history = @(Get-Content -Raw -Encoding UTF8 -LiteralPath $historyFile | ConvertFrom-Json | Where-Object { $_.versionCode -le $code })
+if ($code -ge 5 -and ($history.Count -eq 0 -or $history[0].versionCode -ne $code -or $history[0].versionName -ne $version)) {
+    throw 'Add the current version and date at the top of releases/history.json first.'
+}
+if ($PublishedAt) {
+    if ($history.Count -eq 0 -or $history[0].versionCode -ne $code -or $history[0].versionName -ne $version) {
+        throw 'PublishedAt requires a matching release history entry.'
+    }
+    $published = [DateTimeOffset]::Parse($PublishedAt, [Globalization.CultureInfo]::InvariantCulture)
+    $chinaTime = [TimeZoneInfo]::ConvertTime($published, [TimeZoneInfo]::FindSystemTimeZoneById('China Standard Time'))
+    if ($history[0].date -ne $chinaTime.ToString('yyyy-MM-dd')) {
+        throw 'The published date differs from the release history.'
+    }
+    $history[0] | Add-Member -NotePropertyName time -NotePropertyValue $chinaTime.ToString('HH:mm') -Force
+}
+if (-not $Notes -and $history.Count -gt 0 -and $history[0].versionCode -eq $code -and $history[0].versionName -eq $version) {
+    $Notes = $history[0].changes -join "`n"
+}
+if (-not $Notes -or $Notes.Length -gt 1500) { throw 'Release notes must fit in 1500 characters.' }
 $file = "mine-english-$code.apk"
 Move-Item -LiteralPath $verificationCopy -Destination (Join-Path $stage $file)
 $stagedApk = Join-Path $stage $file
@@ -50,11 +71,15 @@ $payload = [ordered]@{
     size = $length
     sha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath $stagedApk).Hash.ToLowerInvariant()
 }
+if ($history.Count -gt 0 -and $history[0].versionCode -eq $code -and $history[0].versionName -eq $version) {
+    $payload['history'] = $history
+}
 $payloadFile = Join-Path $stage 'payload.json'
 $manifest = Join-Path $stage 'update.json'
-[IO.File]::WriteAllText($payloadFile, ($payload | ConvertTo-Json -Compress), [Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($payloadFile, ($payload | ConvertTo-Json -Compress -Depth 6), [Text.UTF8Encoding]::new($false))
 & $java (Join-Path $PSScriptRoot 'SignUpdateManifest.java') $key $payloadFile $manifest
 if ($LASTEXITCODE -ne 0) { throw 'Cannot sign update manifest.' }
+if ((Get-Item -LiteralPath $manifest).Length -gt 32KB) { throw 'The signed feed exceeds the client size limit.' }
 
 if ($StageOnly) {
     New-Item -ItemType Directory -Path $StageOnly -Force | Out-Null

@@ -61,7 +61,7 @@ def read_entries(path):
     return road_entries + [entry for _, entries in decks.values() for entry in entries]
 
 
-def full_lexicon():
+def original_lexicon():
     entries = read_entries(PROJECT / "lexicon/core.tsv")
     if len(entries) != 300:
         raise ValueError("The original 300 cards must remain available")
@@ -88,6 +88,38 @@ def full_lexicon():
     if totals != COUNTS:
         raise ValueError(f"Unexpected category totals: {dict(totals)}")
     return entries
+
+
+def full_lexicon():
+    originals = original_lexicon()
+    entries = {item["id"]: item for item in originals}
+    fronts = {item["word"].casefold(): item["id"] for item in originals}
+    received_ids = set()
+    supplement = PROJECT / "lexicon/received-supplement.jsonl"
+    for line_number, line in enumerate(supplement.read_text(encoding="utf-8").splitlines(), 1):
+        item = json.loads(line)
+        if set(item) != set(FIELDS):
+            raise ValueError(f"Invalid fields on supplement line {line_number}")
+        card_id, word = item["id"], item["word"].casefold()
+        if (not re.fullmatch(r"[A-Za-z0-9_.:-]{1,80}", card_id) or card_id in received_ids
+                or fronts.get(word, card_id) != card_id):
+            raise ValueError(f"Duplicate or conflicting card ID on supplement line {line_number}")
+        if card_id in entries and entries[card_id]["word"].casefold() != word:
+            raise ValueError(f"Card ID reused for a different word on supplement line {line_number}")
+        if not all(item[key] for key in ("word", "meaning", "category", "subcategory")):
+            raise ValueError(f"Missing card content on supplement line {line_number}")
+        if bool(item["example"]) != bool(item["example_cn"]):
+            raise ValueError(f"Non-parallel example on supplement line {line_number}")
+        if item["difficulty"] not in (1, 2, 3) or item["priority"] not in (1, 2, 3):
+            raise ValueError(f"Invalid study tags on supplement line {line_number}")
+        received_ids.add(card_id)
+        fronts[word] = card_id
+        entries[card_id] = item
+    if len(received_ids) != 6000:
+        raise ValueError(f"Expected 6000 supplemented cards, got {len(received_ids)}")
+    if set(Counter(item["category"] for item in entries.values())) != set(COUNTS):
+        raise ValueError("The merged catalog must use the original six categories")
+    return list(entries.values())
 
 
 if __name__ == "__main__":

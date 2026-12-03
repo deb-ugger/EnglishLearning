@@ -18,6 +18,7 @@ import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 
+import org.json.JSONArray;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -27,9 +28,12 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.function.BooleanSupplier;
@@ -83,6 +87,24 @@ final class AppUpdates {
     String notes() { return state.getString("changes", ""); }
     String status() { return state.getString("status", "尚未检查"); }
 
+    List<UpdateHistory.Entry> history() {
+        try {
+            String saved = state.getString("history", "");
+            if (!saved.isEmpty()) {
+                List<UpdateHistory.Entry> cached = UpdateHistory.parse(new JSONArray(saved));
+                if (!cached.isEmpty() && cached.get(0).code >= installedCode) return cached;
+            }
+        } catch (Exception error) {
+            android.util.Log.w("MineEnglishUpdates", "Cannot read cached release history", error);
+        }
+        try (InputStream asset = context.getAssets().open("UpdateHistory.json")) {
+            return UpdateHistory.parse(new JSONArray(new String(readSmallDocument(asset), StandardCharsets.UTF_8)));
+        } catch (Exception error) {
+            android.util.Log.w("MineEnglishUpdates", "Cannot read bundled release history", error);
+            return Collections.emptyList();
+        }
+    }
+
     void schedule() {
         JobScheduler scheduler = context.getSystemService(JobScheduler.class);
         if (scheduler != null && scheduler.getPendingJob(JOB_ID) == null) {
@@ -135,6 +157,9 @@ final class AppUpdates {
         if (release.versionCode < Math.max(installedCode, state.getInt("highestSeen", 0))) {
             throw new IOException("服务器版本低于已验证的版本");
         }
+        if (!release.history.isEmpty()) {
+            state.edit().putString("history", release.history).apply();
+        }
         if (release.versionCode == installedCode) {
             state.edit().remove("available").remove("releaseName").remove("changes")
                 .putString("status", "已是最新版本").apply();
@@ -178,7 +203,15 @@ final class AppUpdates {
 
     private byte[] getFeed() throws IOException {
         HttpsURLConnection connection = connect("update.json");
-        try (InputStream in = response(connection); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+        try (InputStream in = response(connection)) {
+            return readSmallDocument(in);
+        } finally {
+            connection.disconnect();
+        }
+    }
+
+    private static byte[] readSmallDocument(InputStream in) throws IOException {
+        try (ByteArrayOutputStream out = new ByteArrayOutputStream()) {
             byte[] chunk = new byte[4096];
             int count;
             while ((count = in.read(chunk)) != -1) {
@@ -186,8 +219,6 @@ final class AppUpdates {
                 out.write(chunk, 0, count);
             }
             return out.toByteArray();
-        } finally {
-            connection.disconnect();
         }
     }
 
