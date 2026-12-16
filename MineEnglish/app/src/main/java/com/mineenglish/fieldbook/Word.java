@@ -13,15 +13,18 @@ final class Word {
     private static final int MAX_ENTRIES = 24_000;
     static final String[] FIELDS = {
         "id", "word", "phonetic", "part_of_speech", "meaning", "category", "subcategory",
-        "difficulty", "priority", "example", "example_cn", "collocations", "notes"
+        "difficulty", "priority", "example", "example_cn", "collocations", "notes", "source_id"
     };
 
     final String id, english, ipa, pos, meaning, category, topic, example, exampleCn, notes;
     final int difficulty, priority;
+    final String sourceId;
     final List<String> collocations = new ArrayList<>();
 
     Word(JSONObject json) throws JSONException {
         id = required(json, "id", 80);
+        sourceId = json.optString("source_id", "").trim();
+        if (!sourceId.matches("[A-Za-z0-9_.:-]{0,80}")) throw new JSONException("来源 ID 无效");
         if (!id.matches("[A-Za-z0-9_.:-]+")) throw new JSONException("词条 ID 无效");
         english = required(json, "word", 240);
         meaning = required(json, "meaning", 500);
@@ -78,7 +81,7 @@ final class Word {
             .put("part_of_speech", pos).put("meaning", meaning).put("category", category)
             .put("subcategory", topic).put("difficulty", difficulty).put("priority", priority)
             .put("example", example).put("example_cn", exampleCn)
-            .put("collocations", new JSONArray(collocations)).put("notes", notes);
+            .put("collocations", new JSONArray(collocations)).put("notes", notes).put("source_id", sourceId);
     }
 
     static Map<String, Word> parse(String text) throws JSONException {

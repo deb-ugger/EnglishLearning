@@ -119,6 +119,20 @@ def full_lexicon():
         raise ValueError(f"Expected 6000 supplemented cards, got {len(received_ids)}")
     if set(Counter(item["category"] for item in entries.values())) != set(COUNTS):
         raise ValueError("The merged catalog must use the original six categories")
+    seen_sources = set()
+    for line in (PROJECT / "lexicon/v3.jsonl").read_text(encoding="utf-8").splitlines():
+        item = json.loads(line)
+        source = item["source_id"]
+        key = item["word"].lower()
+        if not source or source in seen_sources or fronts.get(key, item["id"]) != item["id"]:
+            raise ValueError(f"Duplicate V3 card: {source}")
+        if item["id"] in entries and entries[item["id"]]["word"].lower() != key:
+            raise ValueError(f"V3 ID conflict: {source}")
+        seen_sources.add(source)
+        fronts[key] = item["id"]
+        entries[item["id"]] = item
+    if len(seen_sources) != 5500:
+        raise ValueError("Expected 5000 words and 500 phrases in V3")
     return list(entries.values())
 
 
@@ -131,7 +145,7 @@ if __name__ == "__main__":
     body = "[\n" + ",\n".join(json.dumps(item, ensure_ascii=False, separators=(",", ":")) for item in entries) + "\n]\n"
     (options.output / "矿山工程英语词库.json").write_text(body, encoding="utf-8")
     with (options.output / "矿山工程英语词库.csv").open("w", encoding="utf-8-sig", newline="") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer = csv.DictWriter(file, fieldnames=(*FIELDS, "source_id"))
         writer.writeheader()
         for item in entries:
             writer.writerow({**item, "collocations": "｜".join(item["collocations"])})

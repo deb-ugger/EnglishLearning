@@ -858,7 +858,8 @@ public final class MainActivity extends Activity {
             dialog.dismiss();
             showLexiconSources();
         }), 7);
-        settingsFile(panel, dialog, "导入词库（JSON 或 CSV）", IMPORT, null, null);
+        settingsFile(panel, dialog, "导入词库（Excel、JSON、CSV）", IMPORT, null, null);
+        ui.add(panel, ui.text("支持 V3 格式 .xlsx。按词条 ID 或英文匹配，更新已有词卡并保留学习进度。", 13, MUTED), 6);
         settingsFile(panel, dialog, "导出词库（JSON）", EXPORT_JSON, "application/json", "矿山工程英语词库.json");
         settingsFile(panel, dialog, "导出词库（CSV）", EXPORT_CSV, "text/csv", "矿山工程英语词库.csv");
         ui.add(panel, ui.strong("学习进度", 14, COPPER), 15);
@@ -1059,7 +1060,13 @@ public final class MainActivity extends Activity {
             try {
                 switch (operation) {
                     case IMPORT:
-                        Map<String, Word> incoming = Word.parse(readUri(uri));
+                        Map<String, Word> incoming;
+                        try (InputStream input = getContentResolver().openInputStream(uri)) {
+                            if (input == null) throw new IOException("无法打开所选文件");
+                            byte[] bytes = readBytes(input);
+                            incoming = bytes.length >= 4 && bytes[0] == 'P' && bytes[1] == 'K'
+                                ? ExcelWords.parse(bytes, snapshot) : Word.parse(decode(bytes));
+                        }
                         if (incoming.isEmpty()) throw new IOException("文件里没有词条");
                         store.importWords(incoming);
                         result = "已导入 " + incoming.size() + " 条词汇";
@@ -1123,6 +1130,14 @@ public final class MainActivity extends Activity {
     }
 
     private static String read(InputStream input) throws IOException {
+        return decode(readBytes(input));
+    }
+
+    private static String decode(byte[] data) throws IOException {
+        return StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(data)).toString();
+    }
+
+    private static byte[] readBytes(InputStream input) throws IOException {
         ByteArrayOutputStream data = new ByteArrayOutputStream();
         byte[] buffer = new byte[8192];
         int count;
@@ -1130,7 +1145,7 @@ public final class MainActivity extends Activity {
             if (data.size() + count > MAX_FILE_BYTES) throw new IOException("文件超过 24 MB");
             data.write(buffer, 0, count);
         }
-        return StandardCharsets.UTF_8.newDecoder().decode(java.nio.ByteBuffer.wrap(data.toByteArray())).toString();
+        return data.toByteArray();
     }
 
     private void write(Uri uri, String text) throws IOException {

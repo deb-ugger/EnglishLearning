@@ -1,5 +1,10 @@
 矿山工程英语词库 · 来源与许可
 
+MineEnglish V3 词汇表（用户提供）
+合入 5,000 个独立单词和 500 个专业搭配。按原表使用说明，选词参考《总图设计专业英语》《工程英语专业词汇（2020版）》及 mahavivo/english-wordlists，发音参考 open-dict-data/ipa-dict，部分词条待校审。
+https://github.com/mahavivo/english-wordlists
+https://github.com/open-dict-data/ipa-dict
+
 内置词库收录六类词汇、专业术语和常用短句。保留原先已上线的 6,000 个词条 ID，并合入用户提供的 MineEnglish_6000_v1 词库。同词沿用已有 ID，补充其他释义和例句。
 
 用户提供的词库
