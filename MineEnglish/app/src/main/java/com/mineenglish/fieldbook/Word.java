@@ -19,6 +19,7 @@ final class Word {
     final String id, english, ipa, pos, meaning, category, topic, example, exampleCn, notes;
     final int difficulty, priority;
     final String sourceId;
+    final String searchEnglish, searchId;
     final List<String> collocations = new ArrayList<>();
 
     Word(JSONObject json) throws JSONException {
@@ -27,6 +28,8 @@ final class Word {
         if (!sourceId.matches("[A-Za-z0-9_.:-]{0,80}")) throw new JSONException("来源 ID 无效");
         if (!id.matches("[A-Za-z0-9_.:-]+")) throw new JSONException("词条 ID 无效");
         english = required(json, "word", 240);
+        searchEnglish = english.toLowerCase(java.util.Locale.ROOT);
+        searchId = id.toLowerCase(java.util.Locale.ROOT);
         meaning = required(json, "meaning", 500);
         ipa = json.optString("phonetic", "").trim();
         pos = json.optString("part_of_speech", "").trim();

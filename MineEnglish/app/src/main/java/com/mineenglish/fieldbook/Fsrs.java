@@ -19,6 +19,8 @@ final class Fsrs {
         final double stability, difficulty;
         final long last, due;
         final int rating;
+        private ZoneId scheduledZone;
+        private long scheduledTime;
 
         Memory(double stability, double difficulty, long last, long due, int rating) {
             this.stability = stability;
@@ -50,10 +52,13 @@ final class Fsrs {
 
     static long queueTime(Memory memory, ZoneId zone) {
         if (memory.rating == 1) return memory.due;
+        if (zone.equals(memory.scheduledZone)) return memory.scheduledTime;
         LocalDate lastDay = localDay(memory.last, zone);
         LocalDate targetDay = localDay(memory.last + retentionInterval(memory.stability), zone);
         if (!targetDay.isAfter(lastDay)) targetDay = lastDay.plusDays(1);
-        return targetDay.atStartOfDay(zone).toInstant().toEpochMilli();
+        memory.scheduledTime = targetDay.atStartOfDay(zone).toInstant().toEpochMilli();
+        memory.scheduledZone = zone;
+        return memory.scheduledTime;
     }
 
     static int compareReviewPriority(Memory a, Memory b, long time) {

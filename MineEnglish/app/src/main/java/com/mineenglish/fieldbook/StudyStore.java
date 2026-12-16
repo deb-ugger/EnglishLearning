@@ -117,7 +117,7 @@ final class StudyStore extends SQLiteOpenHelper {
         db.execSQL("UPDATE marks SET " + column + " = ? WHERE id = ?", new Object[] {value ? 1 : 0, id});
     }
 
-    void review(String id, Fsrs.Memory old, int grade, long now) {
+    Fsrs.Memory review(String id, Fsrs.Memory old, int grade, long now) {
         Fsrs.Memory updated = Fsrs.rate(old, grade, now);
         SQLiteDatabase db = getWritableDatabase();
         db.beginTransaction();
@@ -139,6 +139,7 @@ final class StudyStore extends SQLiteOpenHelper {
             db.insertOrThrow("events", null, row);
             if (grade != 2) setFlag(db, id, "wrong", grade == 1);
             db.setTransactionSuccessful();
+            return updated;
         } finally {
             db.endTransaction();
         }

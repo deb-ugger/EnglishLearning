@@ -47,7 +47,6 @@ import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -77,6 +76,7 @@ public final class MainActivity extends Activity {
     private Map<String, Word> builtin, words;
     private Map<String, Fsrs.Memory> memory;
     private StudyStore.Marks marks;
+    private StudyIndex index;
     private LinearLayout content;
     private int tab, filter, statPeriod = 1;
     private String topic = "", query = "";
@@ -114,7 +114,7 @@ public final class MainActivity extends Activity {
         updates = AppUpdates.get(this);
         updates.state.registerOnSharedPreferenceChangeListener(updateListener);
         updates.schedule();
-        render();
+        if (!tabIsStudy()) render();
     }
 
     @Override protected void onResume() {
@@ -180,6 +180,7 @@ public final class MainActivity extends Activity {
         words = store.words(builtin);
         memory = store.memory();
         marks = store.marks();
+        index = new StudyIndex(words, memory);
     }
 
     private void render() {
@@ -268,25 +269,12 @@ public final class MainActivity extends Activity {
         pageTitle(content, "今日学习", dateText);
         int goal = Integer.parseInt(store.preference("goal", "20"));
         StudyStore.Counts today = store.today();
-        List<Word> due = new ArrayList<>();
-        List<Word> fresh = new ArrayList<>();
-        long nextDue = Long.MAX_VALUE;
-        for (Word word : words.values()) {
-            Fsrs.Memory record = memory.get(word.id);
-            if (record == null) {
-                fresh.add(word);
-            } else {
-                long queuedAt = Fsrs.queueTime(record, zone);
-                if (queuedAt <= now) due.add(word);
-                else nextDue = Math.min(nextDue, queuedAt);
-            }
-        }
-        due.sort(((Comparator<Word>) (a, b) -> Fsrs.compareReviewPriority(memory.get(a.id), memory.get(b.id), now))
-            .thenComparing(word -> word.id));
-        fresh.sort(Comparator.comparingInt(word -> word.priority));
-        boolean canLearn = today.introduced < goal && !fresh.isEmpty();
+        StudyIndex.Plan plan = index.plan(now, zone);
+        long nextDue = plan.nextDue;
+        Word fresh = index.nextNew();
+        boolean canLearn = today.introduced < goal && fresh != null;
         LinearLayout metrics = ui.row();
-        ui.share(metrics, metric("今日待复习", String.valueOf(due.size())), 0);
+        ui.share(metrics, metric("今日待复习", String.valueOf(plan.due)), 0);
         ui.share(metrics, metric("今日新词", today.introduced + " / " + goal), 16);
         ui.add(content, metrics, 20);
         FrameLayout track = new FrameLayout(this);
@@ -306,9 +294,11 @@ public final class MainActivity extends Activity {
         content.addView(track, trackSize);
         ui.add(content, ui.text("按遗忘曲线安排复习，预计最易忘的词优先。", 12, MUTED), 9);
 
-        Word next = !due.isEmpty() ? due.get(0) : (canLearn ? fresh.get(0) : null);
+        Word next = plan.first != null ? plan.first : (canLearn ? fresh : null);
         Word active = words.get(activeId);
-        boolean validActive = active != null && (due.contains(active) || (due.isEmpty() && canLearn && fresh.contains(active)));
+        Fsrs.Memory previous = memory.get(activeId);
+        boolean validActive = active != null && (previous == null ? plan.due == 0 && canLearn
+            : Fsrs.queueTime(previous, zone) <= now);
         Word card = validActive ? active : next;
         if (!validActive) {
             activeId = card == null ? null : card.id;
@@ -316,7 +306,7 @@ public final class MainActivity extends Activity {
         }
         if (card == null) {
             String summary = today.introduced >= goal ? "今日新词目标已完成"
-                : (fresh.isEmpty() ? "词库的新词已学完" : "当前没有到期词");
+                : (fresh == null ? "词库的新词已学完" : "当前没有到期词");
             String detail = nextDue == Long.MAX_VALUE ? "可以从词库或场景开始练习。"
                 : "下次到期  " + Instant.ofEpochMilli(nextDue).atZone(ZoneId.systemDefault())
                     .format(DateTimeFormatter.ofPattern("M月d日 HH:mm", Locale.SIMPLIFIED_CHINESE));
@@ -375,7 +365,8 @@ public final class MainActivity extends Activity {
         }
         TextView favorite = ui.button(starred ? "已收藏" : "收藏", false, () -> {
             store.star(card.id, !starred);
-            marks = store.marks();
+            if (starred) marks.starred.remove(card.id);
+            else marks.starred.add(card.id);
             render();
         });
         ui.share(controls, favorite, 8);
@@ -397,9 +388,9 @@ public final class MainActivity extends Activity {
                         : (days == 1 ? "明天" : days + " 天后");
                     ui.share(choices, ui.button(GRADES[grade - 1] + "  ·  " + time, grade == 3, () -> {
                         if (!revealed || !card.id.equals(activeId)) return;
-                        store.review(card.id, memory.get(card.id), rating, System.currentTimeMillis());
-                        memory = store.memory();
-                        marks = store.marks();
+                        memory.put(card.id, store.review(card.id, memory.get(card.id), rating, System.currentTimeMillis()));
+                        if (rating == 1) marks.wrong.add(card.id);
+                        else if (rating >= 3) marks.wrong.remove(card.id);
                         activeId = null;
                         revealed = false;
                         render();
@@ -449,7 +440,7 @@ public final class MainActivity extends Activity {
             hideKeyboard(search);
             List<String> topics = new ArrayList<>();
             topics.add("全部场景");
-            for (Word word : words.values()) if (!topics.contains(word.topic)) topics.add(word.topic);
+            topics.addAll(index.topics.keySet());
             int selected = topic.isEmpty() ? 0 : topics.indexOf(topic);
             new AlertDialog.Builder(this).setTitle("筛选场景")
                 .setSingleChoiceItems(topics.toArray(new String[0]), selected, (d, choice) -> {
@@ -512,8 +503,8 @@ public final class MainActivity extends Activity {
         for (Word word : words.values()) {
             boolean inGroup = (filter != 1 || marks.starred.contains(word.id))
                 && (filter != 2 || marks.wrong.contains(word.id));
-            boolean matches = needle.isEmpty() || word.english.toLowerCase(Locale.ROOT).contains(needle)
-                || word.meaning.contains(needle) || word.id.toLowerCase(Locale.ROOT).contains(needle)
+            boolean matches = needle.isEmpty() || word.searchEnglish.contains(needle)
+                || word.meaning.contains(needle) || word.searchId.contains(needle)
                 || word.ipa.contains(needle) || word.topic.contains(needle);
             if (inGroup && matches && (topic.isEmpty() || topic.equals(word.topic))) pool.add(word);
         }
@@ -568,7 +559,8 @@ public final class MainActivity extends Activity {
         dialog.setOnShowListener(x -> dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(v -> {
             boolean starred = !marks.starred.contains(word.id);
             store.star(word.id, starred);
-            marks = store.marks();
+            if (starred) marks.starred.add(word.id);
+            else marks.starred.remove(word.id);
             dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setText(starred ? "取消收藏" : "收藏");
             if (onChange != null) onChange.run();
         }));
@@ -658,13 +650,7 @@ public final class MainActivity extends Activity {
             }
             Set<String> choices = new LinkedHashSet<>();
             choices.add(answer);
-            List<Word> distractors = new ArrayList<>(words.values());
-            Collections.shuffle(distractors);
-            distractors.sort(Comparator.comparingInt(candidate -> word.topic.equals(candidate.topic) ? 0 : 1));
-            for (Word item : distractors) {
-                choices.add(mode == 0 ? item.meaning : item.english);
-                if (choices.size() >= 4) break;
-            }
+            MainActivity.this.index.addChoices(word, mode, choices);
             options = new ArrayList<>(choices);
             Collections.shuffle(options);
         }
@@ -741,7 +727,8 @@ public final class MainActivity extends Activity {
         if (session.submitted != null) return;
         boolean correct = isCorrect(session, answer);
         store.quizAnswer(word.id, correct);
-        marks = store.marks();
+        if (correct) marks.wrong.remove(word.id);
+        else marks.wrong.add(word.id);
         session.submitted = answer;
         if (correct) session.correct++;
         render();
